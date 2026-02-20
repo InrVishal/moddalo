@@ -1,0 +1,4135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revora – Guided Healing. Every Day.</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --blue: #A8D5E2;
+      --blue-d: #5B9FB8;
+      --blue-s: #E4F4F9;
+      --sage: #A8C5A0;
+      --sage-d: #6A9E62;
+      --sage-s: #ECF5EA;
+      --lav: #C4B5E0;
+      --lav-d: #8B72CC;
+      --lav-s: #F0EBF8;
+      --peach: #F2C4A0;
+      --peach-d: #D4895A;
+      --peach-s: #FDF0E8;
+      --warm: #F7F3ED;
+      --surface: #fff;
+      --surface2: #F5F7FA;
+      --text1: #1E2535;
+      --text2: #4A5568;
+      --text3: #94A3B8;
+      --border: rgba(30, 37, 53, .07);
+      --sh1: 0 2px 10px rgba(30, 37, 53, .06);
+      --sh2: 0 8px 28px rgba(30, 37, 53, .10);
+      --sh3: 0 20px 50px rgba(30, 37, 53, .13);
+      --r1: 10px;
+      --r2: 18px;
+      --r3: 26px;
+      --r4: 36px;
+      --fd: 'Fraunces', serif;
+      --fb: 'Plus Jakarta Sans', sans-serif;
+      --sidebar: 268px;
+    }
+
+    .dark {
+      --warm: #141820;
+      --surface: #1C2030;
+      --surface2: #232840;
+      --text1: #ECF0F8;
+      --text2: #94A3B8;
+      --text3: #4A5568;
+      --border: rgba(236, 240, 248, .07);
+      --blue-s: #162635;
+      --sage-s: #162616;
+      --lav-s: #1E1A30;
+      --peach-s: #251810;
+      --sh1: 0 2px 10px rgba(0, 0, 0, .25);
+      --sh2: 0 8px 28px rgba(0, 0, 0, .3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--fb);
+      background: var(--warm);
+      color: var(--text1);
+      min-height: 100vh;
+      transition: background .3s, color .3s;
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 10px;
+    }
+
+    /* ─── LAYOUT ─── */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: var(--sidebar);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 16px;
+      position: fixed;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 200;
+      transition: background .3s, transform .3s;
+    }
+
+    .main {
+      margin-left: var(--sidebar);
+      flex: 1;
+      min-height: 100vh;
+    }
+
+    .screen {
+      display: none;
+      padding: 32px;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeUp .35s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* ─── BRAND ─── */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      padding: 0 4px;
+    }
+
+    .brand-logo {
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--blue-d), var(--sage-d));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(91, 159, 184, .35);
+    }
+
+    .brand-name {
+      font-family: var(--fd);
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--text1);
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      color: var(--text3);
+      letter-spacing: .04em;
+    }
+
+    /* ─── NAV ─── */
+    .nav-sect {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      padding: 0 10px;
+      margin: 20px 0 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: var(--r1);
+      cursor: pointer;
+      color: var(--text2);
+      font-size: 13.5px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      transition: all .18s;
+      position: relative;
+    }
+
+    .nav-item:hover {
+      background: var(--surface2);
+      color: var(--text1);
+    }
+
+    .nav-item.active {
+      background: var(--blue-s);
+      color: var(--blue-d);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 20px;
+      background: var(--blue-d);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-icon {
+      font-size: 17px;
+      width: 22px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--blue-d);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .nav-sep {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+
+    /* ─── SIDEBAR BOTTOM ─── */
+    .sb-bottom {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .lang-mini {
+      padding: 8px 10px;
+      cursor: pointer;
+      border-radius: var(--r1);
+      font-size: 13px;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background .2s;
+    }
+
+    .lang-mini:hover {
+      background: var(--surface2);
+    }
+
+    .dark-tog {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      cursor: pointer;
+      border-radius: var(--r1);
+      font-size: 13px;
+      color: var(--text2);
+      transition: background .2s;
+    }
+
+    .dark-tog:hover {
+      background: var(--surface2);
+    }
+
+    .tog {
+      width: 34px;
+      height: 18px;
+      border-radius: 9px;
+      background: var(--border);
+      position: relative;
+      margin-left: auto;
+      transition: background .3s;
+      cursor: pointer;
+    }
+
+    .tog.on {
+      background: var(--blue-d);
+    }
+
+    .knob {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: #fff;
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      transition: left .3s;
+    }
+
+    .tog.on .knob {
+      left: 18px;
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      background: var(--surface2);
+      border-radius: var(--r1);
+      margin-top: 8px;
+    }
+
+    .ava {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--blue-s);
+    }
+
+    .ava-txt {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--lav-d), var(--blue-d));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .u-name {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .u-status {
+      font-size: 10.5px;
+      color: var(--text3);
+    }
+
+    /* ─── CARDS ─── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--r3);
+      padding: 22px;
+      box-shadow: var(--sh1);
+      border: 1px solid var(--border);
+      transition: background .3s;
+    }
+
+    .card-sm {
+      border-radius: var(--r2);
+      padding: 16px;
+    }
+
+    .card-title {
+      font-family: var(--fd);
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 3px;
+    }
+
+    .card-sub {
+      font-size: 12.5px;
+      color: var(--text3);
+    }
+
+    .g2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .g3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .g4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .ph {
+      margin-bottom: 28px;
+    }
+
+    .pt {
+      font-family: var(--fd);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .ps {
+      font-size: 14px;
+      color: var(--text3);
+    }
+
+    /* ─── WELCOME / AUTH ─── */
+    .auth-bg {
+      min-height: 100vh;
+      background: linear-gradient(150deg, #E2F0F7 0%, #EAF3E5 35%, #EDE7F7 70%, #F5EDE0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      overflow: hidden;
+      margin: -32px;
+    }
+
+    .dark .auth-bg {
+      background: linear-gradient(150deg, #121E28 0%, #131E13 35%, #1A1625 70%, #231B11 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .35;
+      pointer-events: none;
+    }
+
+    .o1 {
+      width: 450px;
+      height: 450px;
+      background: var(--blue);
+      top: -120px;
+      right: -80px;
+    }
+
+    .o2 {
+      width: 350px;
+      height: 350px;
+      background: var(--sage);
+      bottom: -80px;
+      left: -60px;
+    }
+
+    .o3 {
+      width: 280px;
+      height: 280px;
+      background: var(--lav);
+      top: 38%;
+      left: 32%;
+    }
+
+    .auth-card {
+      background: rgba(255, 255, 255, .87);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, .92);
+      border-radius: var(--r4);
+      padding: 44px 38px;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: var(--sh3);
+      position: relative;
+      z-index: 1;
+      animation: fadeUp .7s ease both;
+    }
+
+    .dark .auth-card {
+      background: rgba(28, 32, 48, .9);
+      border-color: rgba(255, 255, 255, .06);
+    }
+
+    .auth-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--blue-d), var(--sage-d));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(91, 159, 184, .3);
+    }
+
+    .auth-title {
+      font-family: var(--fd);
+      font-size: 34px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .auth-tag {
+      font-size: 15px;
+      color: var(--text2);
+      margin-bottom: 28px;
+      font-style: italic;
+      font-family: var(--fd);
+      font-weight: 300;
+    }
+
+    /* ─── LANG GRID ─── */
+    .lang-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 8px;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 24px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .lc {
+      padding: 6px 3px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text2);
+      transition: all .15s;
+      background: var(--surface);
+    }
+
+    .lc:hover {
+      border-color: var(--blue-d);
+      color: var(--blue-d);
+    }
+
+    .lc.sel {
+      background: var(--blue-s);
+      border-color: var(--blue-d);
+      color: var(--blue-d);
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--r2);
+      font-family: var(--fb);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      border: none;
+    }
+
+    .btn-p {
+      background: linear-gradient(135deg, var(--blue-d), var(--sage-d));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(91, 159, 184, .3);
+    }
+
+    .btn-p:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(91, 159, 184, .38);
+    }
+
+    .btn-o {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text2);
+    }
+
+    .btn-o:hover {
+      border-color: var(--blue-d);
+      color: var(--blue-d);
+      background: var(--blue-s);
+    }
+
+    .btn-yt {
+      background: #FF0000;
+      color: #fff;
+      gap: 8px;
+    }
+
+    .btn-yt:hover {
+      background: #CC0000;
+    }
+
+    .btn-g {
+      background: #fff;
+      border: 1.5px solid #E0E0E0;
+      color: #444;
+    }
+
+    .btn-g:hover {
+      background: #F8F8F8;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 12.5px;
+    }
+
+    /* ─── FORMS ─── */
+    .fg {
+      margin-bottom: 14px;
+    }
+
+    .fl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text2);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .fi {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r1);
+      font-family: var(--fb);
+      font-size: 14px;
+      color: var(--text1);
+      background: var(--surface2);
+      transition: border .2s;
+      outline: none;
+    }
+
+    .fi:focus {
+      border-color: var(--blue-d);
+      box-shadow: 0 0 0 3px rgba(91, 159, 184, .12);
+    }
+
+    .fi::placeholder {
+      color: var(--text3);
+    }
+
+    .fi-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2394A3B8'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 20px;
+    }
+
+    /* ─── SLIDERS ─── */
+    .sv {
+      font-family: var(--fd);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--blue-d);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    input[type=range] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right, var(--sage-d) 0%, var(--blue-d) 50%, #C97070 100%);
+      outline: none;
+      cursor: pointer;
+      display: block;
+    }
+
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--blue-d);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .15);
+      cursor: grab;
+    }
+
+    .sl-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text3);
+      margin-top: 5px;
+    }
+
+    /* ─── TAGS/BADGES ─── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 100px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .t-b {
+      background: var(--blue-s);
+      color: var(--blue-d);
+    }
+
+    .t-s {
+      background: var(--sage-s);
+      color: var(--sage-d);
+    }
+
+    .t-l {
+      background: var(--lav-s);
+      color: var(--lav-d);
+    }
+
+    .t-w {
+      background: #FEF3C7;
+      color: #B45309;
+    }
+
+    .t-r {
+      background: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    /* ─── STAT CARDS ─── */
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    .stat-card.sc-b::before {
+      background: linear-gradient(90deg, var(--blue-d), var(--blue));
+    }
+
+    .stat-card.sc-s::before {
+      background: linear-gradient(90deg, var(--sage-d), var(--sage));
+    }
+
+    .stat-card.sc-l::before {
+      background: linear-gradient(90deg, var(--lav-d), var(--lav));
+    }
+
+    .stat-card.sc-p::before {
+      background: linear-gradient(90deg, var(--peach-d), var(--peach));
+    }
+
+    .stat-icon {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .stat-val {
+      font-family: var(--fd);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text3);
+      margin-top: 3px;
+    }
+
+    .stat-delta {
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .stat-delta.up {
+      color: var(--sage-d);
+    }
+
+    .stat-delta.dn {
+      color: #E05252;
+    }
+
+    /* ─── INSIGHT ─── */
+    .insight {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--r1);
+      margin-bottom: 7px;
+    }
+
+    .ins-g {
+      background: var(--sage-s);
+    }
+
+    .ins-w {
+      background: #FFFBEB;
+    }
+
+    .ins-b {
+      background: var(--blue-s);
+    }
+
+    .ins-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .ins-text {
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .ins-text strong {
+      display: block;
+      font-size: 12.5px;
+      margin-bottom: 1px;
+    }
+
+    /* ─── MED CARD ─── */
+    .med-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 14px;
+      background: var(--surface2);
+      border-radius: var(--r1);
+      margin-bottom: 7px;
+      border-left: 3px solid var(--blue-d);
+    }
+
+    .med-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .med-dose {
+      font-size: 11.5px;
+      color: var(--text3);
+    }
+
+    .med-time {
+      margin-left: auto;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue-d);
+      background: var(--blue-s);
+      padding: 3px 9px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .med-chk {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all .2s;
+      flex-shrink: 0;
+    }
+
+    .med-chk.done {
+      background: var(--sage-d);
+      border-color: var(--sage-d);
+      color: #fff;
+    }
+
+    /* ─── MOOD ─── */
+    .mood-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .mood-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 9px 5px;
+      border: 2px solid var(--border);
+      border-radius: var(--r1);
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--surface2);
+      font-size: 20px;
+    }
+
+    .mood-btn span {
+      font-size: 9.5px;
+      color: var(--text3);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    .mood-btn.sel {
+      border-color: var(--lav-d);
+      background: var(--lav-s);
+    }
+
+    /* ─── CHARTS ─── */
+    .mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 56px;
+    }
+
+    .cb {
+      flex: 1;
+      border-radius: 4px 4px 0 0;
+      transition: height .5s ease;
+    }
+
+    .chart-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text3);
+      margin-top: 5px;
+    }
+
+    /* ─── PROGRESS BAR ─── */
+    .pb-wrap {
+      background: var(--surface2);
+      border-radius: 100px;
+      height: 9px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .pb-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--blue-d), var(--sage-d));
+      transition: width .6s ease;
+    }
+
+    /* ─── CHAT ─── */
+    .chat-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 380px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: 13px 16px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      animation: fadeUp .3s ease;
+    }
+
+    .b-ai {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+    }
+
+    .b-user {
+      background: linear-gradient(135deg, var(--blue-d), var(--sage-d));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+      align-self: flex-end;
+    }
+
+    .b-sender {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text3);
+      margin-bottom: 5px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 100px;
+      font-family: var(--fb);
+      font-size: 13.5px;
+      background: var(--surface2);
+      color: var(--text1);
+      outline: none;
+    }
+
+    .chat-input-row input:focus {
+      border-color: var(--blue-d);
+    }
+
+    .send-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue-d), var(--sage-d));
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ─── YOUTUBE EMBED ─── */
+    .yt-card {
+      background: var(--surface2);
+      border-radius: var(--r2);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .yt-thumb {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .yt-thumb img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .yt-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, .2);
+    }
+
+    .yt-play-btn {
+      width: 48px;
+      height: 48px;
+      background: #FF0000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+    }
+
+    .yt-info {
+      padding: 10px 12px;
+    }
+
+    .yt-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .yt-ch {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    /* ─── GAMIFICATION ─── */
+    .streak-cal {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .day-dot {
+      flex: 1;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: var(--r1);
+      border: 1px solid var(--border);
+      background: var(--surface2);
+    }
+
+    .day-dot.hit {
+      background: var(--sage-s);
+      border-color: var(--sage-d);
+    }
+
+    .day-dot.miss {
+      background: var(--lav-s);
+      border-color: var(--lav-d);
+      opacity: .7;
+    }
+
+    .day-dot.today {
+      border: 2px solid var(--blue-d);
+      background: var(--blue-s);
+    }
+
+    .day-lbl {
+      font-size: 9px;
+      color: var(--text3);
+      font-weight: 600;
+    }
+
+    .day-ico {
+      font-size: 16px;
+      margin: 2px 0;
+    }
+
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .badge-card {
+      background: var(--surface2);
+      border-radius: var(--r2);
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .badge-card.earned {
+      background: linear-gradient(135deg, var(--sage-s), var(--blue-s));
+      border-color: var(--sage-d);
+    }
+
+    .badge-ico {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .badge-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text2);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      background: var(--surface2);
+      border-radius: var(--r1);
+      margin-bottom: 7px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .task-item.done {
+      background: var(--sage-s);
+    }
+
+    .task-chk {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex-shrink: 0;
+      transition: all .2s;
+    }
+
+    .task-item.done .task-chk {
+      background: var(--sage-d);
+      border-color: var(--sage-d);
+      color: #fff;
+    }
+
+    .moti-banner {
+      border-radius: var(--r3);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .moti-b-gold {
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    }
+
+    .moti-b-blue {
+      background: linear-gradient(135deg, var(--blue-s), var(--sage-s));
+    }
+
+    .moti-b-gray {
+      background: var(--surface2);
+    }
+
+    /* ─── RECOVERY TIMELINE ─── */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--blue-d), var(--sage-d));
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .tl-dot {
+      position: absolute;
+      left: -23px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px var(--blue-d);
+    }
+
+    .tl-dot.active {
+      background: var(--sage-d);
+      box-shadow: 0 0 0 2px var(--sage-d);
+    }
+
+    .tl-dot.done {
+      background: var(--blue-d);
+    }
+
+    .tl-dot.future {
+      background: var(--surface2);
+      box-shadow: 0 0 0 2px var(--text3);
+    }
+
+    .tl-card {
+      background: var(--surface2);
+      border-radius: var(--r1);
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+    }
+
+    .tl-week {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text3);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .tl-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      margin: 2px 0;
+    }
+
+    .tl-desc {
+      font-size: 12px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* ─── PAST SURGERY ─── */
+    .surgery-card {
+      background: var(--surface2);
+      border-radius: var(--r2);
+      padding: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .surgery-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--r1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .surgery-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    /* ─── DOCTOR REVIEW ─── */
+    .dr-section {
+      margin-bottom: 22px;
+    }
+
+    .dr-sect-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text3);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dr-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .dr-row:last-child {
+      border-bottom: none;
+    }
+
+    .dr-label {
+      color: var(--text2);
+    }
+
+    .dr-value {
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .vital-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .vital-box {
+      background: var(--surface2);
+      border-radius: var(--r1);
+      padding: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .vital-num {
+      font-family: var(--fd);
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .vital-lbl {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 2px;
+    }
+
+    .alert-box {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: var(--r1);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .ok-box {
+      background: var(--sage-s);
+      border: 1px solid var(--sage);
+      border-radius: var(--r1);
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .45);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--r3);
+      padding: 30px;
+      max-width: 480px;
+      width: 90%;
+      box-shadow: var(--sh3);
+      animation: fadeUp .3s ease both;
+    }
+
+    .modal-title {
+      font-family: var(--fd);
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .modal-sub {
+      font-size: 13px;
+      color: var(--text3);
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      float: right;
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--text3);
+    }
+
+    /* ─── FILE ITEMS ─── */
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--surface2);
+      border-radius: var(--r1);
+      margin-bottom: 7px;
+    }
+
+    .file-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .file-meta {
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--r2);
+      padding: 32px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all .2s;
+      background: var(--surface2);
+    }
+
+    .upload-zone:hover {
+      border-color: var(--blue-d);
+      background: var(--blue-s);
+    }
+
+    /* ─── SVG CHART ─── */
+    .svg-chart-wrap {
+      width: 100%;
+      overflow: hidden;
+      border-radius: var(--r1);
+    }
+
+    /* ─── DIVIDER ─── */
+    .div {
+      height: 1px;
+      background: var(--border);
+      margin: 18px 0;
+    }
+
+    .step-dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 24px;
+    }
+
+    .sdot {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    .sdot.done {
+      background: var(--blue-d);
+    }
+
+    .sdot.act {
+      background: var(--sage-d);
+    }
+
+    .tog-pill {
+      display: flex;
+      background: var(--surface2);
+      border-radius: 100px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .tog-opt {
+      flex: 1;
+      padding: 7px;
+      border-radius: 100px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text3);
+      transition: all .2s;
+    }
+
+    .tog-opt.active {
+      background: var(--surface);
+      color: var(--blue-d);
+      font-weight: 600;
+      box-shadow: var(--sh1);
+    }
+
+    /* ─── LOGIN DIVIDER ─── */
+    .login-div {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0;
+      color: var(--text3);
+      font-size: 12px;
+    }
+
+    .login-div::before,
+    .login-div::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:960px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.mob-open {
+        transform: none;
+      }
+
+      .main {
+        margin-left: 0 !important;
+      }
+
+      .g2,
+      .g3,
+      .g4 {
+        grid-template-columns: 1fr;
+      }
+
+      .g4 {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .achieve-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vital-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .auth-bg {
+        margin: -20px -16px;
+      }
+
+      .screen {
+        padding: 20px 16px;
+      }
+    }
+
+    /* ─── DIET CHATBOT ─── */
+    .diet-suggestion-card {
+      background: linear-gradient(135deg, var(--sage-s), var(--blue-s));
+      border: 1px solid var(--sage);
+      border-radius: var(--r2);
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+
+    .meal-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meal-row:last-child {
+      border-bottom: none;
+    }
+
+    .meal-emoji2 {
+      font-size: 20px;
+      width: 28px;
+    }
+
+    .meal-name2 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .meal-desc {
+      font-size: 11.5px;
+      color: var(--text2);
+      margin-top: 1px;
+    }
+
+    .caution {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: var(--r1);
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #B91C1C;
+      margin-top: 10px;
+    }
+  </style>
+
+  <!-- MediaPipe Pose -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+  <!-- ═══════════════ MODAL: ADD MEDICATION ═══════════════ -->
+  <div class="modal-overlay" id="addMedModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <div class="modal-title">💊 Add Medication</div>
+        <button class="modal-close" onclick="closeMedModal()">✕</button>
+      </div>
+      <div class="modal-sub">Add a new medication to your daily schedule</div>
+      <div class="fg">
+        <label class="fl">Medication Name</label>
+        <input class="fi" id="med_name" placeholder="e.g. Amoxicillin, Paracetamol...">
+      </div>
+      <div class="g2" style="gap:10px">
+        <div class="fg">
+          <label class="fl">Dosage</label>
+          <input class="fi" id="med_dose" placeholder="e.g. 500mg">
+        </div>
+        <div class="fg">
+          <label class="fl">Frequency</label>
+          <select class="fi fi-select" id="med_freq">
+            <option>Once daily</option>
+            <option>Twice daily</option>
+            <option>Three times</option>
+            <option>As needed</option>
+          </select>
+        </div>
+      </div>
+      <div class="g2" style="gap:10px">
+        <div class="fg">
+          <label class="fl">Time</label>
+          <input class="fi" id="med_time" type="time" value="08:00">
+        </div>
+        <div class="fg">
+          <label class="fl">Duration</label>
+          <input class="fi" id="med_dur" placeholder="e.g. 7 days">
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Notes (optional)</label>
+        <input class="fi" id="med_note" placeholder="Take after food, avoid dairy...">
+      </div>
+      <button class="btn btn-p btn-full" onclick="addMedication()">Add Medication</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ MODAL: LANGUAGE PICKER ═══════════════ -->
+  <div class="modal-overlay" id="langModal">
+    <div class="modal" style="max-width:500px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <div class="modal-title">🌐 Change Language</div>
+        <button class="modal-close" onclick="closeModal('langModal')">✕</button>
+      </div>
+      <div class="modal-sub">Choose your preferred language / अपनी भाषा चुनें</div>
+      <div class="lang-grid" style="max-height:300px;grid-template-columns:repeat(4,1fr)">
+        <div class="lc sel" onclick="selectLang(this,'English')">English</div>
+        <div class="lc" onclick="selectLang(this,'हिन्दी')">हिन्दी</div>
+        <div class="lc" onclick="selectLang(this,'বাংলা')">বাংলা</div>
+        <div class="lc" onclick="selectLang(this,'తెలుగు')">తెలుగు</div>
+        <div class="lc" onclick="selectLang(this,'मराठी')">मराठी</div>
+        <div class="lc" onclick="selectLang(this,'தமிழ்')">தமிழ்</div>
+        <div class="lc" onclick="selectLang(this,'ગુજરાતી')">ગુજરાતી</div>
+        <div class="lc" onclick="selectLang(this,'ಕನ್ನಡ')">ಕನ್ನಡ</div>
+        <div class="lc" onclick="selectLang(this,'ਪੰਜਾਬੀ')">ਪੰਜਾਬੀ</div>
+        <div class="lc" onclick="selectLang(this,'മലയാളം')">മലയാളം</div>
+        <div class="lc" onclick="selectLang(this,'ଓଡ଼ିଆ')">ଓଡ଼ିଆ</div>
+        <div class="lc" onclick="selectLang(this,'অসমীয়া')">অসমীয়া</div>
+        <div class="lc" onclick="selectLang(this,'संस्कृत')">संस्कृत</div>
+        <div class="lc" onclick="selectLang(this,'मैथिली')">मैथिली</div>
+        <div class="lc" onclick="selectLang(this,'डोगरी')">डोगरी</div>
+        <div class="lc" onclick="selectLang(this,'कोंकणी')">कोंकणी</div>
+        <div class="lc" onclick="selectLang(this,'سنڌي')">سنڌي</div>
+        <div class="lc" onclick="selectLang(this,'Kashmiri')">Kashmiri</div>
+        <div class="lc" onclick="selectLang(this,'Manipuri')">Manipuri</div>
+        <div class="lc" onclick="selectLang(this,'Bodo')">Bodo</div>
+      </div>
+      <button class="btn btn-p btn-full" onclick="closeModal('langModal')">Confirm Language</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════ APP SHELL ═══════════════ -->
+  <div class="shell">
+
+    <!-- ── SIDEBAR ── -->
+    <nav class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="./revora logo.png" alt="logo">
+        </div>
+        <div>
+          <div class="brand-name">Revora</div>
+          <div class="brand-tag">Guided Healing.</div>
+        </div>
+      </div>
+
+      <div class="nav-sect">Main</div>
+      <a class="nav-item" href="index.html"><span class="nav-icon">🏠</span>Dashboard</a>
+      <div class="nav-item" onclick="go('checkin',this)"><span class="nav-icon">✏️</span>Daily Check-In<span
+          class="nav-badge">!</span></div>
+      <a class="nav-item" href="ai.html"><span class="nav-icon">💬</span>AI Companion</a>
+
+      <div class="nav-sect">Wellness</div>
+      <a class="nav-item" href="vision.html"><span class="nav-icon">📷</span>AI PT Clinic<span class="nav-badge" style="background:var(--lav-d)">NEW</span></a>
+      <a class="nav-item" href="mental.html"><span class="nav-icon">🧘</span>Mental Health</a>
+      <a class="nav-item" href="diet.html"><span class="nav-icon">🥗</span>Diet Chatbot</a>
+      <a class="nav-item active" href="therapy.html"><span class="nav-icon">🛋️</span>Therapy Chatbot</a>
+      <div class="nav-item" onclick="go('exercise',this)"><span class="nav-icon">🏃</span>Exercise & Sleep</div>
+
+      <div class="nav-sect">Tracking</div>
+      <div class="nav-item" onclick="go('gamify',this)"><span class="nav-icon">🎮</span>Recovery Progress</div>
+      <a class="nav-item" href="history.html"><span class="nav-icon">📁</span>Check-In History</a>
+      <div class="nav-item" onclick="go('documents',this)"><span class="nav-icon">📄</span>Documents</div>
+
+      <div class="nav-sect">Reports</div>
+      <div class="nav-item" onclick="go('doctor',this)"><span class="nav-icon">🩺</span>Doctor Review</div>
+      <div class="nav-item" onclick="go('reports',this)"><span class="nav-icon">📊</span>Reports & Settings</div>
+
+      <div class="nav-sep"></div>
+      <div class="nav-sect">Preview Auth</div>
+      <div class="nav-item" onclick="go('welcome',this)"><span class="nav-icon">👋</span>Welcome</div>
+      <div class="nav-item" onclick="go('login',this)"><span class="nav-icon">🔐</span>Login</div>
+      <div class="nav-item" onclick="go('onboarding',this)"><span class="nav-icon">📋</span>Onboarding</div>
+
+      <div class="sb-bottom">
+        <div class="lang-mini" onclick="openModal('langModal')">🌐 <span id="curLang">English</span></div>
+        <div class="dark-tog" onclick="toggleDark()">🌙 Dark Mode<div class="tog" id="dTog">
+            <div class="knob"></div>
+          </div>
+        </div>
+        <div class="user-card" id="sidebarUser">
+          <img class="ava"
+            src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face" alt="User"
+            onerror="this.style.display='none';this.nextSibling.style.display='flex'">
+          <div class="ava-txt" style="display:none" id="avaFallback">PR</div>
+          <div>
+            <div class="u-name" id="sidebarName">Priya Rao</div>
+            <div class="u-status" id="sidebarStatus">Day 12 · Knee Replacement</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── MAIN ── -->
+    <main class="main" id="mainArea">
+
+      <!-- ═══ WELCOME ═══ -->
+      <div class="screen" id="s-welcome">
+        <div class="auth-bg">
+          <div class="orb o1"></div>
+          <div class="orb o2"></div>
+          <div class="orb o3"></div>
+          <div class="auth-card">
+            <div class="auth-logo">💚</div>
+            <div class="auth-title">Revora</div>
+            <div class="auth-tag">"Guided Healing. Every Day."</div>
+            <div class="lang-lbl">Select your language / भाषा चुनें</div>
+            <div class="lang-grid">
+              <div class="lc sel" onclick="selectLang(this,'English')">English</div>
+              <div class="lc" onclick="selectLang(this,'हिन्दी')">हिन्दी</div>
+              <div class="lc" onclick="selectLang(this,'বাংলা')">বাংলা</div>
+              <div class="lc" onclick="selectLang(this,'తెలుగు')">తెలుగు</div>
+              <div class="lc" onclick="selectLang(this,'मराठी')">मराठी</div>
+              <div class="lc" onclick="selectLang(this,'தமிழ்')">தமிழ்</div>
+              <div class="lc" onclick="selectLang(this,'ગુજરાતી')">ગુજરાતી</div>
+              <div class="lc" onclick="selectLang(this,'ಕನ್ನಡ')">ಕನ್ನಡ</div>
+              <div class="lc" onclick="selectLang(this,'ਪੰਜਾਬੀ')">ਪੰਜਾਬੀ</div>
+              <div class="lc" onclick="selectLang(this,'മലയാളം')">മലയാളം</div>
+              <div class="lc" onclick="selectLang(this,'ଓଡ଼ିଆ')">ଓଡ଼ିଆ</div>
+              <div class="lc" onclick="selectLang(this,'অসমীয়া')">অসমীয়া</div>
+              <div class="lc" onclick="selectLang(this,'संस्कृत')">संस्कृत</div>
+              <div class="lc" onclick="selectLang(this,'मैथिली')">मैथिली</div>
+              <div class="lc" onclick="selectLang(this,'डोगरी')">डोगरी</div>
+              <div class="lc" onclick="selectLang(this,'कोंकणी')">कोंकणी</div>
+            </div>
+            <button class="btn btn-p btn-full" onclick="go('login')">Get Started →</button>
+            <div style="height:8px"></div>
+            <button class="btn btn-o btn-full" onclick="go('login')">I already have an account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ LOGIN ═══ -->
+      <div class="screen" id="s-login">
+        <div class="auth-bg">
+          <div class="orb o1"></div>
+          <div class="orb o2"></div>
+          <div class="auth-card" style="max-width:430px">
+            <div class="auth-logo" style="width:50px;height:50px;font-size:24px;border-radius:14px;margin-bottom:18px">
+              💚</div>
+            <div class="auth-title" style="font-size:26px;margin-bottom:4px">Welcome back</div>
+            <div class="auth-tag" style="font-size:13.5px;margin-bottom:18px">Sign in to continue your recovery journey
+            </div>
+
+            <!-- Profile selector -->
+            <div style="margin-bottom:16px">
+              <div class="fl" style="margin-bottom:8px">Sign in as</div>
+              <div class="g2" style="gap:8px" id="profileGrid">
+                <div class="surgery-card" style="cursor:pointer;border:2px solid var(--blue-d);padding:12px"
+                  onclick="selectProfile('Priya Rao','Knee Replacement','priya')">
+                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=60&h=60&fit=crop&crop=face"
+                    style="width:40px;height:40px;border-radius:50%;object-fit:cover"
+                    onerror="this.outerHTML='<div style=width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--lav-d),var(--blue-d));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700>PR</div>'">
+                  <div>
+                    <div style="font-size:13px;font-weight:700">Priya Rao</div>
+                    <div style="font-size:11px;color:var(--text3)">Knee Replacement</div>
+                  </div>
+                </div>
+                <div class="surgery-card" style="cursor:pointer;padding:12px"
+                  onclick="selectProfile('Arjun Singh','Appendectomy','arjun')">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face"
+                    style="width:40px;height:40px;border-radius:50%;object-fit:cover"
+                    onerror="this.outerHTML='<div style=width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--sage-d),var(--blue-d));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700>AS</div>'">
+                  <div>
+                    <div style="font-size:13px;font-weight:700">Arjun Singh</div>
+                    <div style="font-size:11px;color:var(--text3)">Appendectomy</div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-o btn-sm" style="margin-top:8px;width:100%" onclick="addNewProfile()">+ New
+                Account</button>
+            </div>
+
+            <div id="loginForm">
+              <div class="fg">
+                <label class="fl">Email or Phone</label>
+                <input class="fi" type="text" placeholder="you@email.com or +91 98765...">
+              </div>
+              <div class="fg">
+                <label class="fl">Password</label>
+                <input class="fi" type="password" placeholder="••••••••">
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:14px">
+                <label
+                  style="display:flex;align-items:center;gap:5px;font-size:12px;cursor:pointer;color:var(--text2)"><input
+                    type="checkbox" checked> Remember me</label>
+                <span style="font-size:12px;color:var(--blue-d);cursor:pointer">Forgot password?</span>
+              </div>
+              <button class="btn btn-p btn-full" onclick="doLogin()">Continue →</button>
+              <div class="login-div">or continue with</div>
+              <button class="btn btn-yt btn-full" onclick="doLogin()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" />
+                </svg>
+                Continue with YouTube / Google
+              </button>
+              <div style="margin-top:14px;font-size:11.5px;color:var(--text3);text-align:center">
+                <label style="display:flex;align-items:flex-start;gap:6px;cursor:pointer">
+                  <input type="checkbox" style="margin-top:2px">
+                  <span>I agree to the <span style="color:var(--blue-d)">Privacy Policy</span> and <span
+                      style="color:var(--blue-d)">Terms of Service</span>. Health data is stored securely.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ ONBOARDING ═══ -->
+      <div class="screen" id="s-onboarding">
+        <div style="max-width:660px;margin:0 auto">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+            <div class="brand-logo">
+              <img src="./revora logo.png" alt="logo">
+            </div>
+            <div>
+              <div style="font-family:var(--fd);font-size:22px;font-weight:500">Set up your recovery profile</div>
+              <div style="font-size:13px;color:var(--text3)">Personalised healing starts here</div>
+            </div>
+          </div>
+          <div class="step-dots">
+            <div class="sdot done"></div>
+            <div class="sdot act"></div>
+            <div class="sdot"></div>
+            <div class="sdot"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">🏥 Recovery Details</div>
+            <div class="card-sub" style="margin-bottom:18px">Tell us about your procedure</div>
+            <div class="fg">
+              <label class="fl">Type of Recovery</label>
+              <select class="fi fi-select">
+                <option>Post-surgical (Major)</option>
+                <option>Post-surgical (Minor)</option>
+                <option>Medical illness recovery</option>
+                <option>Injury rehabilitation</option>
+                <option>Maternity recovery</option>
+              </select>
+            </div>
+            <div class="fg"><label class="fl">Procedure Name</label><input class="fi"
+                placeholder="e.g. Knee Replacement, Appendectomy..."></div>
+            <div class="g2" style="gap:10px">
+              <div class="fg"><label class="fl">Discharge Date</label><input class="fi" type="date"></div>
+              <div class="fg"><label class="fl">Hospital</label><input class="fi" placeholder="Apollo, Fortis..."></div>
+            </div>
+            <div class="div"></div>
+            <div class="card-title" style="font-size:15px;margin-bottom:10px">💊 Medications</div>
+            <div id="onboardMeds">
+              <div class="med-item"><span style="font-size:20px">💊</span>
+                <div>
+                  <div class="med-name">Amoxicillin 500mg</div>
+                  <div class="med-dose">Twice daily · 7 days</div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-o btn-sm" onclick="openMedModal()">+ Add Medication</button>
+            <div class="div"></div>
+            <div class="card-title" style="font-size:15px;margin-bottom:4px">🌡️ Pain Level Now</div>
+            <div class="sv" id="ob_pain">4</div>
+            <input type="range" min="0" max="10" value="4"
+              oninput="document.getElementById('ob_pain').textContent=this.value">
+            <div class="sl-lbl"><span>No pain 😌</span><span>Moderate</span><span>Severe 😭</span></div>
+            <div class="div"></div>
+            <div class="g2" style="gap:10px">
+              <div class="fg"><label class="fl">Known Allergies</label><input class="fi"
+                  placeholder="Penicillin, Shellfish..."></div>
+              <div class="fg"><label class="fl">Chronic Conditions</label><input class="fi"
+                  placeholder="Diabetes, BP..."></div>
+            </div>
+            <div class="fg"><label class="fl">Dietary Restrictions</label><input class="fi"
+                placeholder="Veg, Low-sodium, Diabetic..."></div>
+            <div class="div"></div>
+            <div class="card-title" style="font-size:15px;margin-bottom:10px">👥 Emergency Contact</div>
+            <div class="g2" style="gap:10px">
+              <div class="fg"><label class="fl">Name</label><input class="fi" placeholder="Ravi Rao"></div>
+              <div class="fg"><label class="fl">Phone</label><input class="fi" placeholder="+91 98765..."></div>
+            </div>
+            <button class="btn btn-p btn-full" style="margin-top:8px" onclick="go('dashboard')">Complete & Go to
+              Dashboard →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DASHBOARD ═══ -->
+      <div class="screen active" id="s-dashboard">
+
+        <!-- Floating Chatbots on Dashboard -->
+        <div style="position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:12px;z-index:999">
+          <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+            <span class="tag t-s" style="box-shadow:0 2px 8px rgba(0,0,0,0.1)">Nutrition Bot</span>
+            <button onclick="window.location.href='diet.html'"
+              style="background:var(--surface);border:2px solid var(--sage-d);border-radius:50%;width:50px;height:50px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);font-size:24px;display:flex;align-items:center;justify-content:center;transition:transform 0.2s"
+              onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">🍏</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">
+            <span class="tag t-w" style="box-shadow:0 2px 8px rgba(0,0,0,0.1)">Therapy Bot</span>
+            <button onclick="window.location.href='therapy.html'"
+              style="background:var(--surface);border:2px solid var(--lav-d);border-radius:50%;width:50px;height:50px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.15);font-size:24px;display:flex;align-items:center;justify-content:center;transition:transform 0.2s"
+              onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">🛋️</button>
+          </div>
+        </div>
+        <div class="ph" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="pt" id="dashGreeting">Good morning, Priya 🌸</div>
+            <div class="ps" id="dashSub">Day 12 · Knee Replacement · You're making steady progress</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-o btn-sm" onclick="openMedModal()">+ Add Med</button>
+            <button
+              style="background:linear-gradient(135deg,#FF5252,#FF8080);color:#fff;border:none;border-radius:var(--r1);padding:10px 14px;font-family:var(--fb);font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px">🚨
+              SOS</button>
+          </div>
+        </div>
+
+        <!-- ROW 1: Stats -->
+        <div class="g4" style="margin-bottom:14px">
+          <div class="stat-card sc-b">
+            <div class="stat-icon">📈</div>
+            <div class="stat-val">77<span style="font-size:16px">/100</span></div>
+            <div class="stat-lbl">Recovery Score</div>
+            <div class="stat-delta up">↑ +5 from yesterday</div>
+          </div>
+          <div class="stat-card sc-s">
+            <div class="stat-icon">😣</div>
+            <div class="stat-val">4<span style="font-size:16px">/10</span></div>
+            <div class="stat-lbl">Pain Level</div>
+            <div class="stat-delta up">↓ Improving</div>
+          </div>
+          <div class="stat-card sc-l">
+            <div class="stat-icon">😴</div>
+            <div class="stat-val">6.5<span style="font-size:16px">hrs</span></div>
+            <div class="stat-lbl">Sleep Last Night</div>
+            <div class="stat-delta up">↑ Up from 5.2 avg</div>
+          </div>
+          <div class="stat-card sc-p">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-val">8</div>
+            <div class="stat-lbl">Day Streak</div>
+            <div class="stat-delta up">Keep it up!</div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Chart + Today Plan + AI Risk -->
+        <div class="g3" style="margin-bottom:14px">
+          <!-- Recovery Graph -->
+          <div class="card">
+            <div class="card-title">Recovery Trend (14 Days)</div>
+            <div class="card-sub" style="margin-bottom:14px">Pain · Mood · Sleep normalised scores</div>
+            <div class="svg-chart-wrap">
+              <svg viewBox="0 0 400 120" style="width:100%;height:120px">
+                <defs>
+                  <linearGradient id="painGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#5B9FB8" stop-opacity=".3" />
+                    <stop offset="100%" stop-color="#5B9FB8" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="moodGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6A9E62" stop-opacity=".3" />
+                    <stop offset="100%" stop-color="#6A9E62" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line x1="0" y1="30" x2="400" y2="30" stroke="var(--border)" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="60" x2="400" y2="60" stroke="var(--border)" stroke-width="1" stroke-dasharray="4" />
+                <line x1="0" y1="90" x2="400" y2="90" stroke="var(--border)" stroke-width="1" stroke-dasharray="4" />
+                <!-- Pain line (decreasing = good) -->
+                <polyline
+                  points="0,20 29,28 58,35 87,30 116,42 145,55 174,50 203,58 232,62 261,60 290,68 319,72 348,75 377,78"
+                  fill="none" stroke="#5B9FB8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                <!-- Mood line (increasing = good) -->
+                <polyline
+                  points="0,95 29,90 58,88 87,92 116,82 145,75 174,78 203,70 232,65 261,68 290,60 319,55 348,52 377,48"
+                  fill="none" stroke="#6A9E62" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                <!-- Dots on pain -->
+                <circle cx="377" cy="78" r="4" fill="#5B9FB8" />
+                <circle cx="377" cy="48" r="4" fill="#6A9E62" />
+                <!-- Labels -->
+                <text x="2" y="115" fill="var(--text3)" font-size="9" font-family="sans-serif">Day 1</text>
+                <text x="355" y="115" fill="var(--text3)" font-size="9" font-family="sans-serif">Day 14</text>
+                <text x="2" y="10" fill="#5B9FB8" font-size="9" font-family="sans-serif" font-weight="600">Pain ↓</text>
+                <text x="35" y="10" fill="#6A9E62" font-size="9" font-family="sans-serif" font-weight="600">Mood
+                  ↑</text>
+              </svg>
+            </div>
+            <div style="display:flex;gap:14px;margin-top:6px">
+              <div style="display:flex;align-items:center;gap:5px;font-size:11.5px"><span
+                  style="width:14px;height:3px;background:#5B9FB8;display:inline-block;border-radius:2px"></span>Pain
+              </div>
+              <div style="display:flex;align-items:center;gap:5px;font-size:11.5px"><span
+                  style="width:14px;height:3px;background:#6A9E62;display:inline-block;border-radius:2px"></span>Mood
+              </div>
+            </div>
+          </div>
+
+          <!-- Today's Plan -->
+          <div class="card">
+            <div class="card-title">Today's Recovery Plan</div>
+            <div class="card-sub" style="margin-bottom:14px">3 tasks remaining · 58% complete</div>
+            <div class="insight ins-g"><span class="ins-icon">💊</span>
+              <div class="ins-text"><strong>Medication at 2:00 PM</strong>Amoxicillin 500mg after food</div>
+            </div>
+            <div class="insight ins-g"><span class="ins-icon">🚶</span>
+              <div class="ins-text"><strong>Light Walk — 10 mins</strong>Gentle movement aids circulation</div>
+            </div>
+            <div class="insight ins-w"><span class="ins-icon">💧</span>
+              <div class="ins-text"><strong>Hydration Goal</strong>4 of 8 glasses completed</div>
+            </div>
+            <div class="insight ins-b"><span class="ins-icon">🧘</span>
+              <div class="ins-text"><strong>Breathing Exercise</strong>Reduce stress, improve O₂</div>
+            </div>
+            <div class="pb-wrap">
+              <div class="pb-fill" style="width:58%"></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--text3);margin-top:4px">58% complete 🌟</div>
+            <button class="btn btn-p btn-sm" style="margin-top:14px" onclick="go('checkin')">✏️ Log Check-In</button>
+          </div>
+
+          <!-- AI Recovery Risk Score Card -->
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+            <div>
+              <div class="card-title">🤖 AI Recovery Risk</div>
+              <div class="card-sub" style="margin-bottom:14px">Calculated from your latest check-in data</div>
+
+              <div style="text-align:center;margin:20px 0;">
+                <div id="dashRiskScore"
+                  style="font-family:var(--fd);font-size:54px;font-weight:600;line-height:1;margin-bottom:5px;">--%
+                </div>
+                <div id="dashRiskZone" class="tag t-s" style="font-size:13px;padding:6px 14px;">Log today's check-in
+                </div>
+              </div>
+            </div>
+
+            <div class="insight ins-w" style="margin-bottom:0px;background:var(--surface2)">
+              <span class="ins-icon">💡</span>
+              <div class="ins-text" id="dashRiskMsg">Complete a daily check-in to get your AI risk assessment.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Medications + Insights + Quick action -->
+        <div class="g3">
+          <!-- Medications -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <div class="card-title">💊 Medications</div>
+              <button class="btn btn-o btn-sm" onclick="openMedModal()">+ Add</button>
+            </div>
+            <div id="dashMedList">
+              <div class="med-item"><span style="font-size:20px">💊</span>
+                <div>
+                  <div class="med-name">Amoxicillin 500mg</div>
+                  <div class="med-dose">1 tab after food</div>
+                </div>
+                <div class="med-time">2 PM</div>
+                <div class="med-chk done" onclick="this.classList.toggle('done')">✓</div>
+              </div>
+              <div class="med-item"><span style="font-size:20px">💊</span>
+                <div>
+                  <div class="med-name">Ibuprofen 400mg</div>
+                  <div class="med-dose">1 tab after food</div>
+                </div>
+                <div class="med-time">8 PM</div>
+                <div class="med-chk" onclick="this.classList.toggle('done')">✓</div>
+              </div>
+              <div class="med-item" style="border-left-color:var(--lav-d)"><span style="font-size:20px">💊</span>
+                <div>
+                  <div class="med-name">Calcium 500mg</div>
+                  <div class="med-dose">With milk</div>
+                </div>
+                <div class="med-time">9 PM</div>
+                <div class="med-chk" onclick="this.classList.toggle('done')">✓</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recovery Images + Is This Normal -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px">🤔 Is This Normal?</div>
+            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=140&fit=crop"
+              style="width:100%;height:110px;object-fit:cover;border-radius:var(--r1);margin-bottom:10px"
+              alt="Recovery">
+            <div style="font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:12px">Unsure about a symptom?
+              Ask your AI companion for reassurance based on your recovery data.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+              <span class="tag t-b" style="cursor:pointer"
+                onclick="go('ai');setAIQuery('Is my swelling normal?')">Swelling?</span>
+              <span class="tag t-s" style="cursor:pointer"
+                onclick="go('ai');setAIQuery('Why am I so tired?')">Fatigue?</span>
+              <span class="tag t-l" style="cursor:pointer"
+                onclick="go('ai');setAIQuery('My wound looks different')">Wound?</span>
+            </div>
+            <button class="btn btn-o btn-full btn-sm" onclick="go('ai')">Ask Aara AI →</button>
+          </div>
+
+          <!-- Insights -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">💡 Recovery Insights</div>
+            <div class="insight ins-g"><span class="ins-icon">✅</span>
+              <div class="ins-text"><strong>Wound healing well</strong>No infection signs in 3 days</div>
+            </div>
+            <div class="insight ins-g"><span class="ins-icon">😴</span>
+              <div class="ins-text"><strong>Sleep improving</strong>+1.3 hrs from last week</div>
+            </div>
+            <div class="insight ins-w"><span class="ins-icon">⚠️</span>
+              <div class="ins-text"><strong>Stress elevated</strong>Consider a breathing exercise</div>
+            </div>
+            <div class="insight ins-b"><span class="ins-icon">🎯</span>
+              <div class="ins-text"><strong>8-day streak!</strong>You're on a roll — keep logging daily</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DAILY CHECK-IN ═══ -->
+      <div class="screen" id="s-checkin">
+        <div class="ph">
+          <div class="pt">Daily Check-In ✏️</div>
+          <div class="ps">Thursday, 20 Feb · Day 12 of recovery</div>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">🌡️ Pain Level</div>
+              <div class="sv" id="ci_p">4</div>
+              <input type="range" min="0" max="10" value="4"
+                oninput="document.getElementById('ci_p').textContent=this.value">
+              <div class="sl-lbl"><span>No pain 😌</span><span>Moderate</span><span>Severe 😭</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title">😊 Mood</div>
+              <div class="mood-row">
+                <div class="mood-btn" onclick="selectMood(this)">😔<span>Low</span></div>
+                <div class="mood-btn" onclick="selectMood(this)">😐<span>Okay</span></div>
+                <div class="mood-btn sel" onclick="selectMood(this)">🙂<span>Good</span></div>
+                <div class="mood-btn" onclick="selectMood(this)">😄<span>Great</span></div>
+                <div class="mood-btn" onclick="selectMood(this)">🤩<span>Amazing</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">⚡ Energy & Anxiety</div>
+              <div style="font-size:12px;color:var(--text3);margin-bottom:4px">Energy</div>
+              <div class="sv" id="ci_e" style="font-size:22px;color:var(--sage-d)">6</div>
+              <input type="range" min="0" max="10" value="6"
+                oninput="document.getElementById('ci_e').textContent=this.value">
+              <div class="sl-lbl"><span>Exhausted</span><span>Normal</span><span>Energetic</span></div>
+              <div class="div"></div>
+              <div style="font-size:12px;color:var(--text3);margin-bottom:4px">Anxiety</div>
+              <div class="sv" id="ci_a" style="font-size:22px;color:var(--lav-d)">3</div>
+              <input type="range" min="0" max="10" value="3"
+                oninput="document.getElementById('ci_a').textContent=this.value">
+              <div class="sl-lbl"><span>Calm</span><span>Somewhat anxious</span><span>Very anxious</span></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">😴 Sleep</div>
+              <div class="sv" id="ci_sl">6.5 <span style="font-size:15px;color:var(--text3)">hrs</span></div>
+              <input type="range" min="0" max="12" step="0.5" value="6.5"
+                oninput="document.getElementById('ci_sl').innerHTML=this.value+' <span style=font-size:15px;color:var(--text3)>hrs</span>'">
+              <div class="sl-lbl"><span>0 hrs</span><span>6 hrs</span><span>12 hrs</span></div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">🩺 Symptoms</div>
+              <style>
+                .sel-sym {
+                  background: var(--sage-s) !important;
+                  border: 1px solid var(--sage) !important;
+                }
+              </style>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px" id="symptomContainer">
+                <div class="stat-pill" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">🔥 Fever</div>
+                <div class="stat-pill sel-sym" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">💧 Swelling</div>
+                <div class="stat-pill" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">🤢 Nausea</div>
+                <div class="stat-pill" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">😵 Dizziness</div>
+                <div class="stat-pill sel-sym" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">😮‍💨 Fatigue
+                </div>
+                <div class="stat-pill" style="cursor:pointer;padding:10px 12px;border:1px solid transparent;"
+                  onclick="this.classList.toggle('sel-sym')">🤧 Cough</div>
+              </div>
+              <div style="font-size:11px;color:var(--text3);margin-top:6px">Tap symptoms present today</div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">📝 Notes</div>
+              <textarea class="fi" rows="3"
+                style="resize:none">Feeling better. Knee pain down after morning walk.</textarea>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn btn-o btn-sm">🎙️ Voice</button>
+                <button class="btn btn-o btn-sm">📸 Photo</button>
+              </div>
+            </div>
+            <button class="btn btn-p btn-full" onclick="submitCheckIn()">Save Check-In ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ AI COMPANION ═══ -->
+      <div class="screen" id="s-ai">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div class="pt">Aara — AI Companion 💬</div>
+            <div class="ps">Empathetic, context-aware recovery support</div>
+          </div>
+          <span class="tag t-s">🟢 Online</span>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="chat-wrap" id="chatWrap">
+                <div>
+                  <div class="b-sender">🌿 Aara</div>
+                  <div class="bubble b-ai">Hello Priya 😊 I see your pain level was a 4 this morning — that's an
+                    improvement from Day 10! You're healing well. How can I support you today?</div>
+                </div>
+                <div style="align-self:flex-end">
+                  <div class="bubble b-user">I'm worried about some swelling around my knee. Is that normal?</div>
+                </div>
+                <div>
+                  <div class="b-sender">🌿 Aara</div>
+                  <div class="bubble b-ai">I completely understand — seeing changes after surgery is unsettling.
+                    💙<br><br>
+                    Some swelling after knee replacement is <strong>very common in weeks 1–6</strong>. Your body is
+                    actively healing tissue around the joint.<br><br>
+                    <strong>Watch for these warning signs:</strong><br>
+                    🔴 Sudden significant increase in swelling<br>
+                    🔴 Redness or warmth<br>
+                    🔴 Fever above 38.3°C<br>
+                    🔴 Pain increasing (not decreasing)<br><br>
+                    Try elevating your leg for 20–30 minutes. I've found a helpful video below — would you like more
+                    exercises?
+                  </div>
+                </div>
+              </div>
+              <!-- YouTube result embedded -->
+              <div style="margin-top:12px">
+                <div
+                  style="font-size:11.5px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">
+                  📺 Relevant Videos</div>
+                <div class="yt-card" onclick="window.open('https://www.youtube.com/watch?v=7kEH-8NVdfc','_blank')">
+                  <div class="yt-thumb">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=140&fit=crop"
+                      alt="PT exercise"
+                      onerror="this.src='https://via.placeholder.com/400x140/A8D5E2/fff?text=Knee+Recovery+PT'">
+                    <div class="yt-play">
+                      <div class="yt-play-btn">▶</div>
+                    </div>
+                  </div>
+                  <div class="yt-info">
+                    <div class="yt-title">Knee Replacement Recovery – Week 2 Exercises</div>
+                    <div class="yt-ch">📺 PhysioFit India · 4.2K views</div>
+                  </div>
+                </div>
+                <div class="yt-card" onclick="window.open('https://www.youtube.com/watch?v=q8UMK9g7sG8','_blank')">
+                  <div class="yt-thumb">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=140&fit=crop"
+                      alt="Swelling reduction"
+                      onerror="this.src='https://via.placeholder.com/400x140/A8C5A0/fff?text=Swelling+Relief'">
+                    <div class="yt-play">
+                      <div class="yt-play-btn">▶</div>
+                    </div>
+                  </div>
+                  <div class="yt-info">
+                    <div class="yt-title">How to Reduce Swelling After Knee Surgery</div>
+                    <div class="yt-ch">📺 Apollo Hospitals Health · 12K views</div>
+                  </div>
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="chatIn" placeholder="Ask anything about your recovery..."
+                  onkeypress="if(event.key==='Enter')sendChat()">
+                <button class="send-btn" onclick="sendChat()">➤</button>
+                <button class="send-btn"
+                  style="background:linear-gradient(135deg,var(--lav-d),var(--blue-d))">🎙️</button>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
+                <span class="tag t-b" style="cursor:pointer" onclick="setQ('Is my swelling normal?')">Swelling?</span>
+                <span class="tag t-s" style="cursor:pointer"
+                  onclick="setQ('What exercises can I do now?')">Exercises</span>
+                <span class="tag t-l" style="cursor:pointer"
+                  onclick="setQ('I need a breathing exercise')">Breathing</span>
+                <span class="tag t-w" style="cursor:pointer"
+                  onclick="setQ('When can I walk without support?')">Walking</span>
+              </div>
+            </div>
+          </div>
+          <!-- Right side: image + quick links -->
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=500&h=200&fit=crop"
+                style="width:100%;height:160px;object-fit:cover;border-radius:var(--r1);margin-bottom:12px"
+                alt="Healthcare">
+              <div class="card-title" style="margin-bottom:8px">🔍 Search Medical Topics</div>
+              <input class="fi" id="ytSearch" placeholder="Search exercise, symptoms..." style="margin-bottom:8px">
+              <button class="btn btn-yt btn-full btn-sm" onclick="searchYT()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                  <path
+                    d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" />
+                </svg>
+                Search on YouTube
+              </button>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">📺 Recommended for Knee Recovery</div>
+              <div id="ytRecs">
+                <div class="yt-card"
+                  onclick="window.open('https://www.youtube.com/results?search_query=knee+replacement+recovery+week+2','_blank')">
+                  <div class="yt-thumb">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=100&fit=crop" alt="Yoga"
+                      onerror="this.src='https://via.placeholder.com/400x100/E4F4F9/555?text=Gentle+Yoga'">
+                    <div class="yt-play">
+                      <div class="yt-play-btn" style="width:36px;height:36px;font-size:14px">▶</div>
+                    </div>
+                  </div>
+                  <div class="yt-info">
+                    <div class="yt-title">Gentle Yoga for Post-Surgery Recovery</div>
+                    <div class="yt-ch">📺 YogaWithAdriene · 85K views</div>
+                  </div>
+                </div>
+                <div class="yt-card"
+                  onclick="window.open('https://www.youtube.com/results?search_query=knee+replacement+diet+nutrition','_blank')">
+                  <div class="yt-thumb">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=100&fit=crop"
+                      alt="Diet" onerror="this.src='https://via.placeholder.com/400x100/ECF5EA/555?text=Recovery+Diet'">
+                    <div class="yt-play">
+                      <div class="yt-play-btn" style="width:36px;height:36px;font-size:14px">▶</div>
+                    </div>
+                  </div>
+                  <div class="yt-info">
+                    <div class="yt-title">Best Foods for Knee Surgery Recovery</div>
+                    <div class="yt-ch">📺 Dr. Naresh Nutrition · 22K views</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DIET AI ═══ -->
+      <div class="screen" id="s-diet-ai">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div class="pt">Nutrition AI 🍏</div>
+            <div class="ps">Personalized diet advice for your surgery recovery</div>
+          </div>
+          <span class="tag t-s">🟢 Online</span>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="flex:1;display:flex;flex-direction:column">
+              <div class="chat-wrap" id="chatWrapDiet" style="flex:1">
+                <div>
+                  <div class="b-sender">🍏 Nutrition Bot</div>
+                  <div class="bubble b-ai">Hi Priya, I'm here to help with your post-surgery diet. Proper nutrition
+                    reduces inflammation and helps healing. What did you have for breakfast?</div>
+                </div>
+              </div>
+              <div class="chat-input-row" style="margin-top:12px">
+                <input type="text" id="chatInDiet" placeholder="Ask about foods, recipes, macros..."
+                  onkeypress="if(event.key==='Enter')sendDietChat()">
+                <button class="send-btn" onclick="sendDietChat()">➤</button>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
+                <span class="tag t-s" style="cursor:pointer"
+                  onclick="setQDiet('What are the best foods for healing?')">Best Foods</span>
+                <span class="tag t-l" style="cursor:pointer" onclick="setQDiet('How much protein do I need?')">Protein
+                  Needs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ THERAPY AI ═══ -->
+      <div class="screen" id="s-therapy-ai">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div class="pt">Therapy AI 🛋️</div>
+            <div class="ps">Guided emotional support and coping strategies</div>
+          </div>
+          <span class="tag t-w">🟢 Online</span>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="flex:1;display:flex;flex-direction:column">
+              <div class="chat-wrap" id="chatWrapTherapy" style="flex:1">
+                <div>
+                  <div class="b-sender">🛋️ Therapy Bot</div>
+                  <div class="bubble b-ai">Hello Priya. Healing can be a stressful journey, and I am here to listen. How
+                    are you feeling today emotionally?</div>
+                </div>
+              </div>
+              <div class="chat-input-row" style="margin-top:12px">
+                <input type="text" id="chatInTherapy" placeholder="Share your feeling or ask for strategies..."
+                  onkeypress="if(event.key==='Enter')sendTherapyChat()">
+                <button class="send-btn" onclick="sendTherapyChat()">➤</button>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
+                <span class="tag t-w" style="cursor:pointer"
+                  onclick="setQTherapy('I feel anxious about my progress.')">Anxiety</span>
+                <span class="tag t-p" style="cursor:pointer"
+                  onclick="setQTherapy('I need a quick coping strategy.')">Coping Strategies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CHECK-IN HISTORY ═══ -->
+      <div class="screen" id="s-history">
+        <div class="ph">
+          <div class="pt">Check-In History 📁</div>
+          <div class="ps">Past recovery data and AI Risk Assessments</div>
+        </div>
+        <div class="card" style="min-height: 400px;">
+          <div class="card-title" style="margin-bottom:16px">Your Journey Logs</div>
+          <div id="historyContainer" style="display:flex;flex-direction:column;gap:12px">
+            <!-- JavaScript will inject cards here -->
+            <div style="color:var(--text3);font-size:14px;text-align:center;padding:40px 0;">No check-ins found. Submit
+              a daily check-in to see your history!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DIET CHATBOT ═══ -->
+      <div class="screen" id="s-diet">
+        <div class="ph">
+          <div class="pt">Personalised Diet Assistant 🥗</div>
+          <div class="ps">AI-powered nutrition guidance · Powered by Gemini</div>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <!-- Diet Chat -->
+            <div class="card">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+                <div
+                  style="width:38px;height:38px;border-radius:var(--r1);background:linear-gradient(135deg,var(--sage-d),var(--blue-d));display:flex;align-items:center;justify-content:center;font-size:18px">
+                  🌿</div>
+                <div>
+                  <div style="font-weight:600;font-size:14px">Nutri — Diet AI</div>
+                  <div style="font-size:11.5px;color:var(--text3)">Based on your surgery & health profile</div>
+                </div>
+                <span class="tag t-s" style="margin-left:auto">🟢 Active</span>
+              </div>
+              <div class="chat-wrap" id="dietChatWrap" style="max-height:300px">
+                <div>
+                  <div class="b-sender">🌿 Nutri</div>
+                  <div class="bubble b-ai">Hello Priya! 👋 I've reviewed your profile — Knee Replacement recovery, Week
+                    2, Vegetarian, no dairy allergy.<br><br>Based on your recovery stage, here's your personalised diet
+                    plan for today. Would you like to customise it or ask about specific foods?</div>
+                </div>
+              </div>
+              <div class="chat-input-row">
+                <input type="text" id="dietIn" placeholder="Ask about foods, supplements, diet..."
+                  onkeypress="if(event.key==='Enter')sendDietChat()">
+                <button class="send-btn" style="background:linear-gradient(135deg,var(--sage-d),var(--blue-d))"
+                  onclick="sendDietChat()">➤</button>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:7px;flex-wrap:wrap">
+                <span class="tag t-s" style="cursor:pointer"
+                  onclick="document.getElementById('dietIn').value='Can I eat paneer?'">Can I eat paneer?</span>
+                <span class="tag t-b" style="cursor:pointer"
+                  onclick="document.getElementById('dietIn').value='What protein should I take?'">Protein sources</span>
+                <span class="tag t-l" style="cursor:pointer"
+                  onclick="document.getElementById('dietIn').value='I have no appetite'">No appetite</span>
+              </div>
+              <!-- Severe symptom escalation -->
+              <div class="caution" style="margin-top:12px">
+                ⚠️ <strong>Safety:</strong> If you experience severe vomiting, high fever, or bleeding — please contact
+                your healthcare provider immediately. This chatbot will not give diet advice in such cases.
+              </div>
+            </div>
+          </div>
+
+          <!-- Diet Plan Display -->
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="diet-suggestion-card">
+              <div style="font-weight:700;font-size:14px;margin-bottom:2px">🥗 Today's Personalised Meal Plan</div>
+              <div style="font-size:11.5px;color:var(--sage-d);margin-bottom:12px">Week 2 Recovery · Vegetarian ·
+                Anti-inflammatory focus</div>
+              <div class="meal-row">
+                <div class="meal-emoji2">🌅</div>
+                <div>
+                  <div class="meal-name2">Breakfast</div>
+                  <div class="meal-desc">Oats + almonds + banana · 320 kcal · High protein</div>
+                </div><span class="tag t-s">✓ Safe</span>
+              </div>
+              <div class="meal-row">
+                <div class="meal-emoji2">☀️</div>
+                <div>
+                  <div class="meal-name2">Lunch</div>
+                  <div class="meal-desc">Khichdi + spinach dal + curd · 480 kcal · Iron-rich</div>
+                </div><span class="tag t-s">✓ Safe</span>
+              </div>
+              <div class="meal-row">
+                <div class="meal-emoji2">🍎</div>
+                <div>
+                  <div class="meal-name2">Snack</div>
+                  <div class="meal-desc">Fruit + dry fruits + turmeric milk · 160 kcal</div>
+                </div><span class="tag t-s">✓ Safe</span>
+              </div>
+              <div class="meal-row">
+                <div class="meal-emoji2">🌙</div>
+                <div>
+                  <div class="meal-name2">Dinner</div>
+                  <div class="meal-desc">Veg soup + roti + paneer · 410 kcal · Calcium-rich</div>
+                </div><span class="tag t-s">✓ Safe</span>
+              </div>
+              <div class="meal-row" style="border-bottom:none">
+                <div class="meal-emoji2">💧</div>
+                <div>
+                  <div class="meal-name2">Hydration</div>
+                  <div class="meal-desc">8–10 glasses water · Coconut water (1x)</div>
+                </div><span class="tag t-b">Goal</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">⚠️ Avoid</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px">
+                <span class="tag t-w">🧂 High salt</span><span class="tag t-w">🍷 Alcohol</span><span class="tag t-w">🍟
+                  Fried food</span><span class="tag t-w">🍬 Sugar</span>
+              </div>
+              <div class="card-title" style="font-size:14px;margin-bottom:8px">🌟 Superfoods for Recovery</div>
+              <div style="display:flex;gap:7px;flex-wrap:wrap">
+                <span class="tag t-s">🫐 Blueberries</span><span class="tag t-s">🫚 Turmeric</span><span
+                  class="tag t-s">🥬 Spinach</span><span class="tag t-s">🐟 Omega-3</span>
+              </div>
+              <div class="div"></div>
+              <div style="font-size:12px;color:#B45309;background:#FEF3C7;padding:10px 12px;border-radius:var(--r1)">⚕️
+                <strong>Disclaimer:</strong> Always follow your doctor's or dietician's specific advice. This is
+                AI-guided guidance only.
+              </div>
+              <button class="btn btn-o btn-full btn-sm" style="margin-top:10px">📄 Download Diet Plan PDF</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- ═══ AI VISION CLINIC ═══ -->
+      <div class="screen" id="s-vision">
+        <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div class="pt">AI Motion Clinic 📷</div>
+            <div class="ps">Real-time Computer Vision Physiotherapy tracking</div>
+          </div>
+          <span class="tag t-s" id="camStatus">🟢 Camera Ready</span>
+        </div>
+        
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="padding:0; overflow:hidden; position:relative; background:#000; min-height:400px; display:flex; align-items:center; justify-content:center;">
+              <!-- Video / Canvas -->
+              <video id="input_video" style="display:none;" autoplay playsinline></video>
+              <canvas id="output_canvas" style="width:100%; height:100%; object-fit:cover;"></canvas>
+              
+              <!-- Start Camera Overlay -->
+              <div id="startCamOverlay" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(20,20,30,0.8); z-index:10; color:white; padding:20px; text-align:center;">
+                <div style="font-size:40px; margin-bottom:12px;">🎥</div>
+                <div style="font-weight:600; font-size:18px; margin-bottom:8px;">Enable Camera for AI Tracking</div>
+                <div style="font-size:13px; color:#ccc; margin-bottom:20px;">We use on-device edge AI. No video is ever sent to the cloud.</div>
+                <button class="btn btn-p" onclick="startVisionAI()">Start AI Tracker</button>
+              </div>
+            </div>
+          </div>
+          
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">🎯 Active Exercise</div>
+              <div class="insight ins-b" style="margin-bottom:14px;">
+                <span class="ins-icon">💪</span>
+                <div class="ins-text"><strong>Seated Arm Flexion</strong>(Elbow range of motion)</div>
+              </div>
+              
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <div style="font-size:14px; color:var(--text2); font-weight:600;">Current Angle</div>
+                <div style="font-size:24px; font-weight:700; color:var(--lav-d); font-family:var(--fd);" id="angleUI">--°</div>
+              </div>
+              
+              <!-- Progress Bar -->
+              <div style="width:100%; height:8px; background:var(--surface2); border-radius:4px; overflow:hidden; margin-bottom:24px;">
+                <div id="angleBar" style="height:100%; width:0%; background:linear-gradient(90deg, var(--lav), var(--lav-d)); transition:width 0.1s;"></div>
+              </div>
+              
+              <div style="background:var(--surface2); border-radius:12px; padding:16px; text-align:center;">
+                <div style="font-size:13px; color:var(--text3); text-transform:uppercase; letter-spacing:1px; margin-bottom:4px; font-weight:700;">Reps Completed</div>
+                <div style="font-size:42px; font-weight:700; color:var(--text1); font-family:var(--fd);" id="repCountUI">0<span style="font-size:18px; color:var(--text3);">/10</span></div>
+              </div>
+            </div>
+            
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">💡 Live AI Feedback</div>
+              <div id="aiFeedbackUI" style="font-size:14.5px; line-height:1.6; color:var(--text2); padding-left:14px; border-left:3px solid var(--sage);">
+                Position yourself so your upper body is visible to the camera.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ EXERCISE & SLEEP ═══ -->
+      <div class="screen" id="s-exercise">
+        <div class="ph">
+          <div class="pt">Exercise & Sleep 🏃</div>
+          <div class="ps">Stage-based movement for Week 2 recovery</div>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <div>
+                  <div class="card-title">Recovery Stage</div>
+                  <div class="card-sub" style="margin-bottom:14px">Week 2 — Early Mobility Phase</div>
+                </div>
+                <div class="tag"
+                  style="background:rgba(255, 140, 0, 0.15);color:#d97700;font-weight:700;border:1px solid #ffcc80;">🔥
+                  5 Day Streak</div>
+              </div>
+              <div class="step-dots">
+                <div class="sdot done"></div>
+                <div class="sdot act"></div>
+                <div class="sdot"></div>
+                <div class="sdot"></div>
+              </div>
+              <div
+                style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-bottom:14px">
+                <span>Rest</span><span>Mobility</span><span>Strengthen</span><span>Active</span>
+              </div>
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=160&fit=crop"
+                style="width:100%;height:130px;object-fit:cover;border-radius:var(--r1);margin-bottom:12px"
+                alt="Physical therapy">
+              <div class="insight ins-g"><span class="ins-icon">🚶</span>
+                <div class="ins-text"><strong>Indoor walking 10 mins × 2</strong>Flat surface, support if needed</div>
+              </div>
+              <div class="insight ins-g"><span class="ins-icon">🦵</span>
+                <div class="ins-text"><strong>Ankle pumps 10 reps × 3</strong>Reduces swelling, aids circulation</div>
+              </div>
+              <div class="insight ins-g"><span class="ins-icon">💪</span>
+                <div class="ins-text"><strong>Seated knee bends 5 × 2</strong>Gentle range-of-motion</div>
+              </div>
+              <button class="btn btn-o btn-full btn-sm"
+                style="margin-top:14px;border:1px solid var(--sage);color:var(--sage-d);font-weight:600;"
+                onclick="showToast('⭐ +15 XP: Routine Completed! Streak extended to 6 Days.'); this.style.background='var(--sage-s)'; this.textContent='✅ Completed (+15 XP)';">Mark
+                Routine Complete ✓</button>
+              <!-- YouTube for exercises -->
+              <div style="margin-top:12px">
+                <div
+                  style="font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">
+                  📺 Exercise Videos</div>
+                <div class="yt-card"
+                  onclick="window.open('https://www.youtube.com/results?search_query=knee+replacement+week+2+physiotherapy','_blank')">
+                  <div class="yt-thumb">
+                    <img src="https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?w=400&h=100&fit=crop"
+                      alt="Physiotherapy"
+                      onerror="this.src='https://via.placeholder.com/400x100/ECF5EA/555?text=Week+2+PT'">
+                    <div class="yt-play">
+                      <div class="yt-play-btn" style="width:36px;height:36px;font-size:14px">▶</div>
+                    </div>
+                  </div>
+                  <div class="yt-info">
+                    <div class="yt-title">Week 2 Knee Replacement PT Exercises</div>
+                    <div class="yt-ch">📺 OrthoIndia · 18K views</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                <div class="card-title" style="margin-bottom:0">😴 Sleep Tracker</div>
+                <div class="tag" style="background:var(--blue-s);color:var(--blue-d);font-weight:700;">💤 3 Day Streak
+                </div>
+              </div>
+              <div style="text-align:center;margin-bottom:14px">
+                <div style="font-family:var(--fd);font-size:46px;font-weight:500;color:var(--blue-d)">6.5</div>
+                <div style="font-size:13.5px;color:var(--text3)">hours last night</div>
+                <span class="tag t-b" style="margin-top:8px;display:inline-flex">Recommended: 8+ hrs</span>
+              </div>
+              <!-- Sleep graph -->
+              <svg viewBox="0 0 300 80" style="width:100%;height:80px">
+                <defs>
+                  <linearGradient id="sleepG" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#8B72CC" stop-opacity=".4" />
+                    <stop offset="100%" stop-color="#8B72CC" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <polyline points="0,60 42,55 84,65 126,48 168,42 210,40 252,45 294,38" fill="none" stroke="#8B72CC"
+                  stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+                <circle cx="294" cy="38" r="4" fill="#8B72CC" />
+                <text x="0" y="78" fill="var(--text3)" font-size="9" font-family="sans-serif">Mon</text>
+                <text x="252" y="78" fill="var(--text3)" font-size="9" font-family="sans-serif">Today</text>
+              </svg>
+              <div class="chart-lbl" style="margin-top:0">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today</span>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">🌙 Sleep Reminders</div>
+              <div class="stat-pill" style="margin-bottom:8px"><span>⏰</span>
+                <div>
+                  <div style="font-size:11.5px;color:var(--text3)">Bedtime</div>
+                  <div style="font-weight:600;font-size:13px">9:30 PM</div>
+                </div>
+                <div class="med-chk done" style="margin-left:auto">✓</div>
+              </div>
+              <div class="stat-pill" style="margin-bottom:12px"><span>🌅</span>
+                <div>
+                  <div style="font-size:11.5px;color:var(--text3)">Wake-up</div>
+                  <div style="font-weight:600;font-size:13px">6:30 AM</div>
+                </div>
+                <div class="med-chk done" style="margin-left:auto">✓</div>
+              </div>
+              <div class="div"></div>
+              <div style="font-size:13px;color:var(--text2);line-height:1.8">
+                💡 Elevate knee with a pillow<br>
+                💡 Avoid screens 30 mins pre-bed<br>
+                💡 Cool, dark room preferred<br>
+                💡 Pain meds timing affects sleep
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ GAMIFICATION ═══ -->
+      <div class="screen" id="s-gamify">
+        <div class="ph">
+          <div class="pt">Recovery Progress 🎮</div>
+          <div class="ps">Gamified daily tracking · Earn points, build streaks</div>
+        </div>
+
+        <!-- Motivation banner -->
+        <div class="moti-banner moti-b-gold" style="margin-bottom:14px">
+          <div style="font-size:36px">🔥</div>
+          <div>
+            <div style="font-family:var(--fd);font-size:20px;font-weight:500">Excellent Discipline!</div>
+            <div style="font-size:13.5px;color:#78350F">8-day streak — you're in the top 12% of Revora users. Keep this
+              momentum going!</div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="g4" style="margin-bottom:14px">
+          <div class="stat-card sc-p">
+            <div class="stat-icon">🔥</div>
+            <div class="stat-val">8</div>
+            <div class="stat-lbl">Day Streak</div>
+            <div class="stat-delta up">Personal best!</div>
+          </div>
+          <div class="stat-card sc-s">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-val">85</div>
+            <div class="stat-lbl">Today Points</div>
+            <div class="stat-delta up">+15 from yesterday</div>
+          </div>
+          <div class="stat-card sc-b">
+            <div class="stat-icon">🏆</div>
+            <div class="stat-val">1240</div>
+            <div class="stat-lbl">Total Points</div>
+            <div class="stat-delta up">Level up at 1500!</div>
+          </div>
+          <div class="stat-card sc-l">
+            <div class="stat-icon">🥈</div>
+            <div class="stat-val">Lv 4</div>
+            <div class="stat-lbl">Current Level</div>
+            <div class="stat-delta up">Recovery Hero</div>
+          </div>
+        </div>
+
+        <div class="g2" style="margin-bottom:14px">
+          <!-- Level progress -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom:4px">Level Progress — Recovery Hero → Champion</div>
+            <div style="font-size:12.5px;color:var(--text3);margin-bottom:10px">1240 / 1500 points to next level</div>
+            <div class="pb-wrap" style="height:14px;margin-bottom:6px">
+              <div class="pb-fill" style="width:82%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text3)"><span>🥈 Hero
+                (Lv 4)</span><span>82%</span><span>🏆 Champion (Lv 5)</span></div>
+            <div class="div"></div>
+            <!-- Daily tasks -->
+            <div class="card-title" style="font-size:14px;margin-bottom:10px">✅ Daily Tasks</div>
+            <div id="taskList">
+              <div class="task-item done" onclick="toggleTask(this,20)">
+                <div class="task-chk">✓</div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600">💊 Took medicine</div>
+                  <div style="font-size:11px;color:var(--text3)">+20 pts</div>
+                </div><span class="tag t-s">Done</span>
+              </div>
+              <div class="task-item done" onclick="toggleTask(this,15)">
+                <div class="task-chk">✓</div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600">📝 Logged symptoms</div>
+                  <div style="font-size:11px;color:var(--text3)">+15 pts</div>
+                </div><span class="tag t-s">Done</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this,25)">
+                <div class="task-chk"></div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600">🚶 Walked 10 mins</div>
+                  <div style="font-size:11px;color:var(--text3)">+25 pts</div>
+                </div><span class="tag t-w">Pending</span>
+              </div>
+              <div class="task-item done" onclick="toggleTask(this,10)">
+                <div class="task-chk">✓</div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600">💧 Drank 6+ glasses</div>
+                  <div style="font-size:11px;color:var(--text3)">+10 pts</div>
+                </div><span class="tag t-s">Done</span>
+              </div>
+              <div class="task-item" onclick="toggleTask(this,15)">
+                <div class="task-chk"></div>
+                <div style="flex:1">
+                  <div style="font-size:13.5px;font-weight:600">😊 Mood logged</div>
+                  <div style="font-size:11px;color:var(--text3)">+15 pts</div>
+                </div><span class="tag t-w">Pending</span>
+              </div>
+            </div>
+            <div id="taskCompletion" style="font-size:12.5px;color:var(--text3);margin-top:8px">3 / 5 tasks done (60%)
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <!-- Streak calendar -->
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">📅 7-Day Streak Calendar</div>
+              <div class="streak-cal">
+                <div class="day-dot hit">
+                  <div class="day-lbl">Mon</div>
+                  <div class="day-ico">✔️</div>
+                </div>
+                <div class="day-dot hit">
+                  <div class="day-lbl">Tue</div>
+                  <div class="day-ico">🔥</div>
+                </div>
+                <div class="day-dot hit">
+                  <div class="day-lbl">Wed</div>
+                  <div class="day-ico">✔️</div>
+                </div>
+                <div class="day-dot miss">
+                  <div class="day-lbl">Thu</div>
+                  <div class="day-ico">❌</div>
+                </div>
+                <div class="day-dot hit">
+                  <div class="day-lbl">Fri</div>
+                  <div class="day-ico">🔥</div>
+                </div>
+                <div class="day-dot hit">
+                  <div class="day-lbl">Sat</div>
+                  <div class="day-ico">✔️</div>
+                </div>
+                <div class="day-dot today">
+                  <div class="day-lbl">Today</div>
+                  <div class="day-ico">⭐</div>
+                </div>
+              </div>
+            </div>
+            <!-- Achievements -->
+            <div class="card">
+              <div class="card-title" style="margin-bottom:10px">🏅 Achievements</div>
+              <div class="achieve-grid">
+                <div class="badge-card earned">
+                  <div class="badge-ico">🔥</div>
+                  <div class="badge-name">7-Day Streak</div>
+                </div>
+                <div class="badge-card earned">
+                  <div class="badge-ico">💊</div>
+                  <div class="badge-name">Med Perfect</div>
+                </div>
+                <div class="badge-card">
+                  <div class="badge-ico" style="opacity:.35">🗓️</div>
+                  <div class="badge-name" style="color:var(--text3)">30-Day Streak</div>
+                </div>
+                <div class="badge-card earned">
+                  <div class="badge-ico">🥗</div>
+                  <div class="badge-name">Diet Champ</div>
+                </div>
+                <div class="badge-card">
+                  <div class="badge-ico" style="opacity:.35">🏆</div>
+                  <div class="badge-name" style="color:var(--text3)">Champion</div>
+                </div>
+                <div class="badge-card earned">
+                  <div class="badge-ico">💧</div>
+                  <div class="badge-name">Hydration Pro</div>
+                </div>
+                <div class="badge-card">
+                  <div class="badge-ico" style="opacity:.35">🌟</div>
+                  <div class="badge-name" style="color:var(--text3)">Perfect Month</div>
+                </div>
+                <div class="badge-card earned">
+                  <div class="badge-ico">📝</div>
+                  <div class="badge-name">Daily Logger</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SURGERY HISTORY ═══ -->
+      <div class="screen" id="s-history">
+        <div class="ph">
+          <div class="pt">Surgery & Health History 📁</div>
+          <div class="ps">Complete medical history across all procedures</div>
+        </div>
+        <!-- Current -->
+        <div class="g2" style="margin-bottom:14px">
+          <div class="card">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+              <div
+                style="width:10px;height:10px;background:var(--sage-d);border-radius:50%;animation:pulse 2s infinite">
+              </div>
+              <div class="card-title" style="margin-bottom:0">Current Recovery</div>
+              <span class="tag t-s" style="margin-left:auto">Active</span>
+            </div>
+
+            <img src="https://images.unsplash.com/photo-1551190822-a9333d879b1f?w=500&h=160&fit=crop"
+              style="width:100%;height:130px;object-fit:cover;border-radius:var(--r1);margin-bottom:12px"
+              alt="Knee surgery">
+            <div class="dr-row"><span class="dr-label">Procedure</span><span class="dr-value">Right Knee Replacement
+                (TKR)</span></div>
+            <div class="dr-row"><span class="dr-label">Hospital</span><span class="dr-value">Apollo Hospitals,
+                Hyderabad</span></div>
+            <div class="dr-row"><span class="dr-label">Surgeon</span><span class="dr-value">Dr. Venkat Ramesh, MS
+                Ortho</span></div>
+            <div class="dr-row"><span class="dr-label">Surgery Date</span><span class="dr-value">Feb 8, 2025</span>
+            </div>
+            <div class="dr-row"><span class="dr-label">Discharge</span><span class="dr-value">Feb 9, 2025</span></div>
+            <div class="dr-row"><span class="dr-label">Recovery Day</span><span class="dr-value"
+                style="color:var(--sage-d);font-weight:700">Day 12 of ~90</span></div>
+            <div class="pb-wrap" style="margin-top:6px">
+              <div class="pb-fill" style="width:13%"></div>
+            </div>
+            <div style="font-size:11.5px;color:var(--text3);margin-top:4px">13% of expected recovery complete</div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px">📅 Recovery Timeline</div>
+            <div class="timeline">
+              <div class="tl-item">
+                <div class="tl-dot done"></div>
+                <div class="tl-card">
+                  <div class="tl-week">Week 1 (Completed ✓)</div>
+                  <div class="tl-title">Post-Surgery Rest & Pain Management</div>
+                  <div class="tl-desc">Bed rest, ice therapy, wound care, passive exercises. Pain avg 7/10.</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot active"></div>
+                <div class="tl-card" style="border:1.5px solid var(--sage-d)">
+                  <div class="tl-week" style="color:var(--sage-d)">Week 2 (Current 📍)</div>
+                  <div class="tl-title">Early Mobility & Gentle Exercise</div>
+                  <div class="tl-desc">Walking with support, ankle pumps, seated exercises. Pain avg 4/10.</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot future"></div>
+                <div class="tl-card" style="opacity:.7">
+                  <div class="tl-week">Weeks 3–6</div>
+                  <div class="tl-title">Progressive Strengthening</div>
+                  <div class="tl-desc">Physiotherapy sessions, stair climbing, standing exercises.</div>
+                </div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-dot future"></div>
+                <div class="tl-card" style="opacity:.5">
+                  <div class="tl-week">Months 2–3</div>
+                  <div class="tl-title">Return to Normal Activity</div>
+                  <div class="tl-desc">Light jogging, swimming, driving, full independence expected.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Past surgeries -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div class="card-title">Previous Medical History</div>
+            <button class="btn btn-o btn-sm">+ Add Entry</button>
+          </div>
+          <div class="surgery-card">
+            <div class="surgery-ico" style="background:var(--blue-s)">🏥</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                <div style="font-weight:700;font-size:14px">Appendectomy (Laparoscopic)</div>
+                <span class="tag t-s surgery-badge">Completed</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--text2)">Fortis Hospital, Hyderabad · Dr. Suresh Kumar · March
+                2022</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:3px">Full recovery in 3 weeks · No complications
+                · Follow-up clear</div>
+            </div>
+            <button class="btn btn-o btn-sm">View</button>
+          </div>
+          <div class="surgery-card">
+            <div class="surgery-ico" style="background:var(--lav-s)">🦷</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                <div style="font-weight:700;font-size:14px">Wisdom Tooth Extraction (×2)</div>
+                <span class="tag t-s surgery-badge">Completed</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--text2)">Dr. Sameera Dental Clinic · Dr. Sameera Ali · November
+                2020</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:3px">Healed in 2 weeks · Local anaesthesia · No
+                complications</div>
+            </div>
+            <button class="btn btn-o btn-sm">View</button>
+          </div>
+          <div class="surgery-card">
+            <div class="surgery-ico" style="background:var(--peach-s)">💊</div>
+            <div style="flex:1">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+                <div style="font-weight:700;font-size:14px">Typhoid Fever (Hospitalisation)</div>
+                <span class="tag t-b surgery-badge">Medical</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--text2)">Yashoda Hospital · Dr. Ramesh G. · July 2018</div>
+              <div style="font-size:12px;color:var(--text3);margin-top:3px">5-day admission · IV antibiotics · Full
+                recovery</div>
+            </div>
+            <button class="btn btn-o btn-sm">View</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DOCUMENTS ═══ -->
+      <div class="screen" id="s-documents">
+        <div class="ph">
+          <div class="pt">Documents & Records 📄</div>
+          <div class="ps">Secure encrypted storage for medical records</div>
+        </div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="upload-zone">
+                <div class="upload-icon">📁</div>
+                <div class="upload-title">Upload Documents</div>
+                <div class="upload-sub">Discharge summary, prescriptions, lab reports<br>PDF, JPG, PNG supported</div>
+                <button class="btn btn-o btn-sm" style="margin-top:12px">+ Choose Files</button>
+              </div>
+            </div>
+            <div class="card">
+              <div class="upload-zone" style="border-color:var(--lav-d);background:var(--lav-s)">
+                <div class="upload-icon">🎙️</div>
+                <div class="upload-title">Record Audio Note</div>
+                <div class="upload-sub">Voice memos about symptoms or questions</div><button class="btn btn-sm"
+                  style="margin-top:12px;background:transparent;border:1.5px solid var(--lav-d);color:var(--lav-d);border-radius:var(--r1);padding:9px 16px;font-family:var(--fb);font-size:12.5px;font-weight:600;cursor:pointer">🔴
+                  Record</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+                <div class="card-title">Uploaded Files</div><span class="tag t-s">🔒 Encrypted</span>
+              </div>
+              <div class="file-item"><span style="font-size:22px">📋</span>
+                <div>
+                  <div class="file-name">Discharge_Summary_Feb8.pdf</div>
+                  <div class="file-meta">2.1 MB · Feb 8, 2025</div>
+                </div><button class="btn btn-o btn-sm" style="margin-left:auto">Share</button>
+              </div>
+              <div class="file-item"><span style="font-size:22px">💊</span>
+                <div>
+                  <div class="file-name">Prescription_PostOp.pdf</div>
+                  <div class="file-meta">0.8 MB · Feb 8, 2025</div>
+                </div><button class="btn btn-o btn-sm" style="margin-left:auto">Share</button>
+              </div>
+              <div class="file-item"><span style="font-size:22px">🩸</span>
+                <div>
+                  <div class="file-name">Blood_Report_Feb15.pdf</div>
+                  <div class="file-meta">1.4 MB · Feb 15, 2025</div>
+                </div><button class="btn btn-o btn-sm" style="margin-left:auto">Share</button>
+              </div>
+              <div class="file-item"><span style="font-size:22px">🎙️</span>
+                <div>
+                  <div class="file-name">Voice_Note_Feb18.m4a</div>
+                  <div class="file-meta">0.3 MB · Feb 18, 2025</div>
+                </div><button class="btn btn-o btn-sm" style="margin-left:auto">▶ Play</button>
+              </div>
+            </div>
+            <div class="card" style="background:linear-gradient(135deg,var(--sage-s),var(--blue-s))">
+              <div class="card-title" style="margin-bottom:6px">📤 Share with Doctor</div>
+              <div style="font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.5">Send a secure summary of
+                documents & recovery data to your healthcare provider.</div>
+              <button class="btn btn-p btn-sm">Generate Secure Link</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ DOCTOR REVIEW ═══ -->
+      <div class="screen" id="s-doctor">
+        <div class="ph" style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="pt">Doctor Review 🩺</div>
+            <div class="ps">Complete patient summary for your consulting physician</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-o btn-sm">📄 Export PDF</button>
+            <button class="btn btn-p btn-sm">📤 Share with Doctor</button>
+          </div>
+        </div>
+
+        <!-- Patient banner -->
+        <div class="card"
+          style="margin-bottom:14px;background:linear-gradient(135deg,var(--blue-s),var(--sage-s));display:flex;gap:18px;align-items:center">
+          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=120&h=120&fit=crop&crop=face"
+            style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:var(--sh1)"
+            alt="Patient"
+            onerror="this.outerHTML='<div style=width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--lav-d),var(--blue-d));display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:700;border:3px solid #fff>PR</div>'">
+          <div style="flex:1">
+            <div style="font-family:var(--fd);font-size:22px;font-weight:500" id="drPatName">Priya Rao</div>
+            <div style="font-size:13px;color:var(--text2);margin-top:2px">Age: 52 · Female · Blood Group: B+ · Height:
+              162cm · Weight: 68kg</div>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <span class="tag t-b">Knee Replacement (TKR)</span>
+              <span class="tag t-s">Day 12 of Recovery</span>
+              <span class="tag t-l">Apollo Hospitals, Hyderabad</span>
+            </div>
+          </div>
+          <div style="text-align:center;background:rgba(255,255,255,.7);border-radius:var(--r2);padding:14px 20px">
+            <div style="font-family:var(--fd);font-size:34px;font-weight:500;color:var(--blue-d)">77</div>
+            <div style="font-size:11px;color:var(--text3);font-weight:600">Recovery Score</div>
+          </div>
+        </div>
+
+        <div class="g2" style="margin-bottom:14px">
+          <!-- Vitals -->
+          <div class="card">
+            <div class="dr-sect-title">Current Vitals (Last 7 Days Avg)</div>
+            <div class="vital-grid">
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--blue-d)">4.2</div>
+                <div class="vital-lbl">Pain (avg)</div>
+              </div>
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--sage-d)">6.5</div>
+                <div class="vital-lbl">Sleep (hrs)</div>
+              </div>
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--lav-d)">3.4</div>
+                <div class="vital-lbl">Anxiety</div>
+              </div>
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--peach-d)">7.2</div>
+                <div class="vital-lbl">Mood</div>
+              </div>
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--sage-d)">91%</div>
+                <div class="vital-lbl">Med Adherence</div>
+              </div>
+              <div class="vital-box">
+                <div class="vital-num" style="color:var(--blue-d)">62%</div>
+                <div class="vital-lbl">Hydration</div>
+              </div>
+            </div>
+            <!-- Recovery graph -->
+            <div
+              style="font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">
+              Pain & Mood Trend</div>
+            <svg viewBox="0 0 300 80" style="width:100%;height:80px">
+              <polyline points="0,15 40,22 80,28 120,24 160,36 200,44 240,40 280,32" fill="none" stroke="#5B9FB8"
+                stroke-width="2" stroke-linejoin="round" />
+              <polyline points="0,75 40,70 80,68 120,72 160,62 200,55 240,58 280,48" fill="none" stroke="#6A9E62"
+                stroke-width="2" stroke-linejoin="round" />
+              <circle cx="280" cy="32" r="4" fill="#5B9FB8" />
+              <circle cx="280" cy="48" r="4" fill="#6A9E62" />
+              <line x1="0" y1="40" x2="300" y2="40" stroke="var(--border)" stroke-width="1" stroke-dasharray="3" />
+            </svg>
+            <div style="display:flex;gap:12px;font-size:11.5px;margin-top:4px">
+              <span style="display:flex;align-items:center;gap:4px"><span
+                  style="width:14px;height:3px;background:#5B9FB8;display:inline-block;border-radius:2px"></span>Pain (↓
+                good)</span>
+              <span style="display:flex;align-items:center;gap:4px"><span
+                  style="width:14px;height:3px;background:#6A9E62;display:inline-block;border-radius:2px"></span>Mood (↑
+                good)</span>
+            </div>
+          </div>
+
+          <!-- Medical details -->
+          <div class="card">
+            <div class="dr-sect-title">Procedure & Medical Details</div>
+            <div class="dr-row"><span class="dr-label">Procedure</span><span class="dr-value">Right TKR (Total Knee
+                Replacement)</span></div>
+            <div class="dr-row"><span class="dr-label">Surgery Date</span><span class="dr-value">Feb 8, 2025</span>
+            </div>
+            <div class="dr-row"><span class="dr-label">Operating Surgeon</span><span class="dr-value">Dr. Venkat Ramesh,
+                MS Ortho</span></div>
+            <div class="dr-row"><span class="dr-label">Anaesthesia</span><span class="dr-value">Spinal (Regional)</span>
+            </div>
+            <div class="dr-row"><span class="dr-label">Discharge</span><span class="dr-value">Feb 9, 2025 (24hr
+                post-op)</span></div>
+            <div class="dr-row"><span class="dr-label">Recovery Day</span><span class="dr-value">12 of ~90
+                expected</span></div>
+            <div class="div"></div>
+            <div class="dr-sect-title">Current Medications</div>
+            <div class="dr-row"><span class="dr-label">Amoxicillin</span><span class="dr-value">500mg · BD · 7
+                days</span></div>
+            <div class="dr-row"><span class="dr-label">Ibuprofen</span><span class="dr-value">400mg · TID · 5
+                days</span></div>
+            <div class="dr-row"><span class="dr-label">Calcium Supplement</span><span class="dr-value">500mg · OD ·
+                Ongoing</span></div>
+            <div class="div"></div>
+            <div class="dr-sect-title">Allergies & Conditions</div>
+            <div class="dr-row"><span class="dr-label">Allergies</span><span class="dr-value"
+                style="color:#B91C1C">Penicillin, Dust mites</span></div>
+            <div class="dr-row"><span class="dr-label">Chronic Conditions</span><span class="dr-value">Mild Hypertension
+                (controlled)</span></div>
+            <div class="dr-row"><span class="dr-label">Previous Surgeries</span><span class="dr-value">Appendectomy
+                (2022)</span></div>
+          </div>
+        </div>
+
+        <!-- Alerts + OK -->
+        <div class="card" style="margin-bottom:14px">
+          <div class="dr-sect-title">⚠️ Alerts Requiring Attention</div>
+          <div class="alert-box"><span style="font-size:18px">⚠️</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:#B91C1C">Hydration Non-compliance</div>
+              <div style="font-size:12px;color:#B91C1C">Patient averaging 62% of hydration goal (5/8 glasses). Consider
+                counselling on fluid intake importance post-TKR.</div>
+            </div>
+          </div>
+          <div class="alert-box"><span style="font-size:18px">💧</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:#B91C1C">Persistent Swelling (Self-Reported)</div>
+              <div style="font-size:12px;color:#B91C1C">Patient reports mild knee swelling on Day 12. Likely normal
+                post-surgical oedema, but physical review recommended at next visit.</div>
+            </div>
+          </div>
+          <div class="dr-sect-title" style="margin-top:14px">✅ Positive Indicators</div>
+          <div class="ok-box"><span style="font-size:18px">✅</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:var(--sage-d)">Pain Trajectory Excellent</div>
+              <div style="font-size:12px;color:var(--sage-d)">Pain has decreased from 7/10 (Day 1) to 4/10 (Day 12). On
+                track with standard post-TKR pain progression.</div>
+            </div>
+          </div>
+          <div class="ok-box"><span style="font-size:18px">✅</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:var(--sage-d)">Medication Adherence: 91%</div>
+              <div style="font-size:12px;color:var(--sage-d)">Excellent medication compliance. Patient logged
+                medications consistently with minimal missed doses.</div>
+            </div>
+          </div>
+          <div class="ok-box"><span style="font-size:18px">✅</span>
+            <div>
+              <div style="font-weight:600;font-size:13px;color:var(--sage-d)">Mental Health Stable</div>
+              <div style="font-size:12px;color:var(--sage-d)">Mood improving week-over-week. Anxiety levels within
+                acceptable range (3.4/10 avg). No signs of depression.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor notes -->
+        <div class="card">
+          <div class="dr-sect-title">📝 Doctor's Notes Area (Editable)</div>
+          <textarea class="fi" rows="4" style="resize:none"
+            placeholder="Doctor can add notes here during consultation...">Patient recovering well from TKR. Pain management effective. Review swelling at next OPD visit. Continue physiotherapy as planned. Reassess need for calcium supplementation at 6-week mark.</textarea>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn btn-p btn-sm">Save Notes</button>
+            <button class="btn btn-o btn-sm">📤 Email to Patient</button>
+            <button class="btn btn-o btn-sm">📄 Add to Report</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ REPORTS & SETTINGS ═══ -->
+      <div class="screen" id="s-reports">
+        <div class="ph">
+          <div class="pt">Reports & Settings ⚙️</div>
+          <div class="ps">Recovery data, preferences, and privacy</div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+              <div>
+                <div class="card-title">7-Day Summary</div>
+                <div class="card-sub">Feb 14 – Feb 20, 2025</div>
+              </div>
+              <button class="btn btn-o btn-sm">📄 Export PDF</button>
+            </div>
+            <div class="dr-sect-title">Pain</div>
+            <div class="dr-row"><span class="dr-label">Avg pain level</span><span class="dr-value">4.2 / 10</span></div>
+            <div class="dr-row"><span class="dr-label">Peak pain (Tue)</span><span class="dr-value"
+                style="color:#E05252">6 / 10</span></div>
+            <div class="dr-row"><span class="dr-label">Today's pain</span><span class="dr-value"
+                style="color:var(--sage-d)">4 / 10 ↓</span></div>
+            <div class="div"></div>
+            <div class="dr-sect-title">Sleep & Mood</div>
+            <div class="dr-row"><span class="dr-label">Avg sleep</span><span class="dr-value">6.1 hrs</span></div>
+            <div class="dr-row"><span class="dr-label">Avg mood</span><span class="dr-value">🙂 Good</span></div>
+            <div class="dr-row"><span class="dr-label">Avg anxiety</span><span class="dr-value">3.4 / 10</span></div>
+            <div class="div"></div>
+            <div class="dr-sect-title">Adherence</div>
+            <div class="dr-row"><span class="dr-label">Medication</span><span class="dr-value"
+                style="color:var(--sage-d)">91%</span></div>
+            <div class="dr-row"><span class="dr-label">Hydration</span><span class="dr-value"
+                style="color:#D97706">62%</span></div>
+            <div class="dr-row"><span class="dr-label">Exercise</span><span class="dr-value"
+                style="color:var(--sage-d)">5 / 7 days</span></div>
+            <button class="btn btn-p btn-sm btn-full" style="margin-top:12px">📤 Share Report with Doctor</button>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:14px">⚙️ Settings</div>
+            <div
+              style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)">
+              <div>
+                <div style="font-size:13.5px;font-weight:600">🌙 Dark Mode</div>
+                <div style="font-size:11.5px;color:var(--text3)">Easier on eyes at night</div>
+              </div>
+              <div class="tog" id="sTog" onclick="toggleDark()">
+                <div class="knob"></div>
+              </div>
+            </div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="font-size:13.5px;font-weight:600;margin-bottom:8px">🔤 Font Size</div>
+              <div class="tog-pill">
+                <div class="tog-opt active" style="font-size:12px">A</div>
+                <div class="tog-opt" style="font-size:15px">A</div>
+                <div class="tog-opt" style="font-size:18px">A</div>
+              </div>
+            </div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="font-size:13.5px;font-weight:600;margin-bottom:8px">🌐 Language</div>
+              <select class="fi fi-select" onchange="applyLang(this.value)">
+                <option>English</option>
+                <option>हिन्दी</option>
+                <option>বাংলা</option>
+                <option>తెలుగు</option>
+                <option>தமிழ்</option>
+                <option>मराठी</option>
+                <option>ગુજરાતી</option>
+                <option>ಕನ್ನಡ</option>
+                <option>ਪੰਜਾਬੀ</option>
+                <option>മലയാളം</option>
+              </select>
+            </div>
+            <div style="padding:12px 0;border-bottom:1px solid var(--border)">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div>
+                  <div style="font-size:13.5px;font-weight:600">🔔 Notifications</div>
+                  <div style="font-size:11.5px;color:var(--text3)">Medication & check-in reminders</div>
+                </div>
+                <div class="tog on">
+                  <div class="knob"></div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:12px 0">
+              <div style="font-size:13.5px;font-weight:600;margin-bottom:10px">🔒 Privacy & Data</div>
+              <button class="btn btn-o btn-sm btn-full" style="margin-bottom:8px">Export My Data</button>
+              <button class="btn btn-sm btn-full"
+                style="border:1.5px solid #EF4444;color:#EF4444;background:transparent;border-radius:var(--r1);padding:9px 16px;font-family:var(--fb);font-size:12.5px;font-weight:600;cursor:pointer">Delete
+                Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // ─── STATE ───
+    let isDark = false;
+    let curUser = { name: 'Priya Rao', condition: 'Knee Replacement', day: 12, img: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face', initials: 'PR' };
+    let medications = [
+      { name: 'Amoxicillin 500mg', dose: '1 tab after food', time: '2:00 PM', color: 'var(--blue-d)' },
+      { name: 'Ibuprofen 400mg', dose: '1 tab after food', time: '8:00 PM', color: 'var(--blue-d)' },
+      { name: 'Calcium 500mg', dose: 'With milk', time: '9:00 PM', color: 'var(--lav-d)' }
+    ];
+    let breathInterval = null;
+    let breathPhaseIdx = 0;
+    const breathPhases = ['Breathe In... (4)', 'Hold your breath (7)', 'Exhale slowly... (8)'];
+
+    // ─── NAVIGATION ───
+    function go(screenId, navEl) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const scr = document.getElementById('s-' + screenId);
+      if (scr) scr.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      if (navEl) navEl.classList.add('active');
+      else {
+        document.querySelectorAll('.nav-item').forEach(n => {
+          if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + screenId + "'")) n.classList.add('active');
+        });
+      }
+
+      const noSidebar = ['welcome', 'login', 'onboarding'];
+      const sidebar = document.getElementById('sidebar');
+      const main = document.getElementById('mainArea');
+      if (noSidebar.includes(screenId)) {
+        sidebar.style.display = 'none';
+        main.style.marginLeft = '0';
+      } else {
+        sidebar.style.display = 'flex';
+        main.style.marginLeft = 'var(--sidebar)';
+      }
+      window.scrollTo(0, 0);
+    }
+
+    // ─── DARK MODE ───
+    function toggleDark() {
+      isDark = !isDark;
+      document.body.classList.toggle('dark', isDark);
+      ['dTog', 'sTog'].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle('on', isDark); });
+    }
+
+    // ─── AUTH ───
+    function selectProfile(name, condition, key) {
+      document.querySelectorAll('#profileGrid > div').forEach(c => c.style.border = '1px solid var(--border)');
+      event.currentTarget.style.border = '2px solid var(--blue-d)';
+      curUser = {
+        name, condition, day: key === 'priya' ? 12 : 7,
+        img: key === 'priya' ? 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&h=100&fit=crop&crop=face' : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face',
+        initials: key === 'priya' ? 'PR' : 'AS'
+      };
+    }
+
+    function addNewProfile() {
+      // Simple prompt demo
+      const name = prompt('Enter your full name:');
+      const cond = prompt('Enter your surgery/condition:');
+      if (name && cond) { curUser = { name, condition: cond, day: 1, img: '', initials: name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) }; }
+    }
+
+    function doLogin() {
+      updateUserUI();
+      go('dashboard');
+    }
+
+    function updateUserUI() {
+      document.getElementById('sidebarName').textContent = curUser.name;
+      document.getElementById('sidebarStatus').textContent = `Day ${curUser.day} · ${curUser.condition}`;
+      document.getElementById('dashGreeting').textContent = `Good morning, ${curUser.name.split(' ')[0]} 🌸`;
+      document.getElementById('dashSub').textContent = `Day ${curUser.day} · ${curUser.condition} · You're making steady progress`;
+      document.getElementById('drPatName').textContent = curUser.name;
+      const avaImg = document.querySelector('.user-card .ava');
+      const avaFb = document.getElementById('avaFallback');
+      if (curUser.img) { if (avaImg) { avaImg.src = curUser.img; avaImg.style.display = 'block'; } if (avaFb) avaFb.style.display = 'none'; }
+      else { if (avaImg) avaImg.style.display = 'none'; if (avaFb) { avaFb.style.display = 'flex'; avaFb.textContent = curUser.initials; } }
+    }
+
+    // ─── LANGUAGE ───
+    function selectLang(el, lang) {
+      document.querySelectorAll('.lc').forEach(c => c.classList.remove('sel'));
+      el.classList.add('sel');
+      document.getElementById('curLang').textContent = lang;
+      applyLang(lang);
+    }
+
+    function applyLang(lang) {
+      document.getElementById('curLang').textContent = lang;
+      // Demo language feedback
+      if (lang !== 'English') {
+        const msgs = {
+          'हिन्दी': 'भाषा हिन्दी में बदल दी गई है', 'বাংলা': 'ভাষা বাংলায় পরিবর্তন করা হয়েছে',
+          'తెలుగు': 'భాష తెలుగులో మార్చబడింది', 'தமிழ்': 'மொழி தமிழில் மாற்றப்பட்டது'
+        };
+        const msg = msgs[lang] || `Language changed to ${lang} (full translation in production)`;
+        showToast('🌐 ' + msg);
+      }
+      closeModal('langModal');
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ─── MEDICATIONS ───
+    function openMedModal() { openModal('addMedModal'); }
+    function closeMedModal() { closeModal('addMedModal'); }
+
+    function addMedication() {
+      const name = document.getElementById('med_name').value.trim();
+      const dose = document.getElementById('med_dose').value.trim();
+      const freq = document.getElementById('med_freq').value;
+      const time = document.getElementById('med_time').value;
+      const dur = document.getElementById('med_dur').value;
+      const note = document.getElementById('med_note').value;
+      if (!name) { alert('Please enter medication name'); return; }
+      const med = { name: `${name} ${dose}`.trim(), dose: `${freq}${dur ? ' · ' + dur : ''}${note ? ' · ' + note : ''}`, time, color: 'var(--blue-d)' };
+      medications.push(med);
+      renderMeds();
+      closeModal('addMedModal');
+      ['med_name', 'med_dose', 'med_dur', 'med_note'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('med_time').value = '08:00';
+      showToast('💊 ' + med.name + ' added!');
+    }
+
+    function renderMeds() {
+      const lists = ['dashMedList', 'onboardMeds'];
+      lists.forEach(listId => {
+        const el = document.getElementById(listId);
+        if (!el) return;
+        el.innerHTML = medications.map((m, i) => `
+      <div class="med-item" style="border-left-color:${m.color}">
+        <span style="font-size:20px">💊</span>
+        <div><div class="med-name">${m.name}</div><div class="med-dose">${m.dose}</div></div>
+        ${m.time ? `<div class="med-time">${m.time}</div>` : ''}
+        <div class="med-chk" onclick="this.classList.toggle('done')">✓</div>
+      </div>`).join('');
+      });
+    }
+
+    // ─── TOAST ───
+    function showToast(msg) {
+      let toast = document.getElementById('toast');
+      if (!toast) { toast = document.createElement('div'); toast.id = 'toast'; toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r1);padding:12px 18px;font-size:13.5px;font-weight:600;box-shadow:var(--sh2);z-index:999;animation:fadeUp .3s ease;max-width:320px;transition:opacity .3s'; document.body.appendChild(toast); }
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      setTimeout(() => toast.style.opacity = '0', 3000);
+    }
+
+    // ─── MOOD ───
+    function selectMood(el) {
+      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('sel'));
+      el.classList.add('sel');
+    }
+
+    // ─── BREATHING ───
+    function toggleBreath(btn) {
+      const circle = document.getElementById('breathCirc');
+      const label = document.getElementById('breathLbl');
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        btn.textContent = '▶ Start';
+        circle.style.animation = '';
+        label.textContent = 'Ready to begin';
+      } else {
+        btn.textContent = '⏹ Stop';
+        circle.style.animation = 'breathe 4s ease-in-out infinite';
+        breathPhaseIdx = 0;
+        label.textContent = breathPhases[0];
+        breathInterval = setInterval(() => {
+          breathPhaseIdx = (breathPhaseIdx + 1) % 3;
+          label.textContent = breathPhases[breathPhaseIdx];
+        }, 4000);
+      }
+    }
+
+    // ─── CHAT ───
+    function sendChat() {
+      const input = document.getElementById('chatIn');
+      const val = input.value.trim();
+      if (!val) return;
+      const wrap = document.getElementById('chatWrap');
+      const userDiv = document.createElement('div');
+      userDiv.style.alignSelf = 'flex-end';
+      userDiv.innerHTML = `<div class="bubble b-user">${val}</div>`;
+      wrap.appendChild(userDiv);
+      input.value = '';
+
+      // YouTube suggestion logic
+      const ytQuery = val.toLowerCase().includes('exercise') || val.toLowerCase().includes('walk') || val.toLowerCase().includes('physio')
+        ? `https://www.youtube.com/results?search_query=knee+replacement+${encodeURIComponent(val)}`
+        : `https://www.youtube.com/results?search_query=post+surgery+recovery+${encodeURIComponent(val)}`;
+
+      setTimeout(() => {
+        const aiDiv = document.createElement('div');
+        aiDiv.innerHTML = `<div class="b-sender">🌿 Aara</div><div class="bubble b-ai">Thank you for sharing that, ${curUser.name.split(' ')[0]}. Based on your Day ${curUser.day} ${curUser.condition} recovery, I'm here to help. 💙<br><br>I've found some relevant videos for your query. <a href="${ytQuery}" target="_blank" style="color:var(--blue-d);font-weight:600">▶ Watch on YouTube →</a></div>`;
+        wrap.appendChild(aiDiv);
+        wrap.scrollTop = wrap.scrollHeight;
+      }, 800);
+      wrap.scrollTop = wrap.scrollHeight;
+    }
+
+    function setQ(q) { document.getElementById('chatIn').value = q; }
+    function setAIQuery(q) { setTimeout(() => { document.getElementById('chatIn').value = q; }, 200); }
+
+    function searchYT() {
+      const q = document.getElementById('ytSearch').value;
+      if (!q) return;
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}+recovery+medical`, '_blank');
+    }
+
+    function setQDiet(q) { document.getElementById('chatInDiet').value = q; }
+    function setQTherapy(q) { document.getElementById('chatInTherapy').value = q; }
+
+    async function sendAppChat(type, endpoint) {
+      const inputId = type === 'diet' ? 'chatInDiet' : 'chatInTherapy';
+      const wrapId = type === 'diet' ? 'chatWrapDiet' : 'chatWrapTherapy';
+      const botName = type === 'diet' ? '🍏 Nutrition Bot' : '🛋️ Therapy Bot';
+
+      const input = document.getElementById(inputId);
+      const val = input.value.trim();
+      if (!val) return;
+
+      const wrap = document.getElementById(wrapId);
+      const userDiv = document.createElement('div');
+      userDiv.style.alignSelf = 'flex-end';
+      userDiv.innerHTML = `<div class="bubble b-user">${val}</div>`;
+      wrap.appendChild(userDiv);
+      input.value = '';
+      wrap.scrollTop = wrap.scrollHeight;
+
+      // Add a loading indicator
+      const loadDiv = document.createElement('div');
+      loadDiv.innerHTML = `<div class="b-sender">${botName}</div><div class="bubble b-ai" style="opacity:0.7">Thinking...</div>`;
+      wrap.appendChild(loadDiv);
+      wrap.scrollTop = wrap.scrollHeight;
+
+      try {
+        const res = await fetch(`http://localhost:5000/api/chat/${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: val, condition: curUser.condition, day: curUser.day })
+        });
+
+        const data = await res.json();
+        const reply = data.reply || "Sorry, I'm having trouble connecting to my brain right now. Try again later!";
+
+        // Convert some basic markdown to HTML for bolding/newlines if Gemini returns it
+        const formattedReply = reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+        wrap.removeChild(loadDiv);
+        const aiDiv = document.createElement('div');
+        aiDiv.innerHTML = `<div class="b-sender">${botName}</div><div class="bubble b-ai">${formattedReply}</div>`;
+        wrap.appendChild(aiDiv);
+        wrap.scrollTop = wrap.scrollHeight;
+      } catch (err) {
+        wrap.removeChild(loadDiv);
+        const aiDiv = document.createElement('div');
+        aiDiv.innerHTML = `<div class="b-sender">${botName}</div><div class="bubble b-ai" style="color:red">Connection error. Is the Flask backend running?</div>`;
+        wrap.appendChild(aiDiv);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+    }
+
+    function sendDietChat() { sendAppChat('diet', 'diet'); }
+    function sendTherapyChat() { sendAppChat('therapy', 'therapy'); }
+
+    // ─── GAMIFICATION ───
+    let totalPoints = 1240;
+    let taskDoneCount = 3;
+    const taskTotal = 5;
+
+    function toggleTask(el, pts) {
+      const wasDone = el.classList.contains('done');
+      el.classList.toggle('done');
+      const chk = el.querySelector('.task-chk');
+      const badge = el.querySelector('.tag');
+      if (!wasDone) {
+        chk.textContent = '✓';
+        if (badge) { badge.className = 'tag t-s'; badge.textContent = 'Done'; }
+        totalPoints += pts;
+        taskDoneCount = Math.min(taskDoneCount + 1, taskTotal);
+        showToast(`⭐ +${pts} points earned!`);
+      } else {
+        chk.textContent = '';
+        if (badge) { badge.className = 'tag t-w'; badge.textContent = 'Pending'; }
+        totalPoints -= pts;
+        taskDoneCount = Math.max(taskDoneCount - 1, 0);
+      }
+      document.getElementById('taskCompletion').textContent = `${taskDoneCount} / ${taskTotal} tasks done (${Math.round(taskDoneCount / taskTotal * 100)}%)`;
+    }
+
+    // ─── LANG MODAL ───
+    function openLangModal() { openModal('langModal'); }
+
+    // ─── BREATHING CSS ───
+    const breathStyle = document.createElement('style');
+    breathStyle.textContent = `@keyframes breathe { 0%,100%{transform:scale(1);opacity:.75} 50%{transform:scale(1.3);opacity:1} }
+.stat-pill{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface2);border-radius:var(--r1);margin-bottom:7px;}`;
+    document.head.appendChild(breathStyle);
+
+    // ─── INIT ───
+    updateUserUI();
+    renderMeds();
+    // Auto-open specific page
+    
+
+
+    // ─── DAILY CHECK-IN API ───
+    async function submitCheckIn() {
+      // Grab values from the UI where possible, defaulting otherwise
+      const pain_level = parseInt(document.getElementById('ci_p').textContent, 10) || 4;
+      const sleep_hours = parseFloat(document.getElementById('ci_sl').textContent) || 6.5;
+      const energy = parseInt(document.getElementById('ci_e').textContent, 10) || 6;
+      let fatigue = 10 - energy; // Inverse of energy
+
+      // Check symptoms visually selected
+      const selectedPills = Array.from(document.querySelectorAll('.sel-sym')).map(el => el.textContent.trim());
+
+      const swelling = selectedPills.find(t => t.includes('Swelling')) ? 1 : 0;
+
+      // Dynamic Vitals based on true visual selection
+      let temperature = 98.6;
+      if (selectedPills.find(t => t.includes('Fever'))) temperature = 101.5;
+
+      let appetite = 5;
+      if (selectedPills.find(t => t.includes('Nausea'))) appetite = 1;
+
+      let sbp = 120;
+      if (selectedPills.find(t => t.includes('Dizziness'))) sbp = 85;
+
+      if (selectedPills.find(t => t.includes('Fatigue'))) fatigue = 9;
+
+      // The rest are mocked as they lack exact UI inputs in this mock
+      const heart_rate = temperature > 100.0 ? 105 : 72;
+      const mobility_score = 7;
+      const medication_adherence = 1; // 100%
+      const days_since_discharge = curUser.day || 12;
+
+      const data = {
+        pain_level,
+        temperature,
+        heart_rate,
+        sbp,
+        sleep_hours,
+        fatigue,
+        appetite,
+        mobility_score,
+        swelling,
+        medication_adherence,
+        days_since_discharge
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/predict-risk", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        if (!res.ok) {
+          throw new Error("Failed to contact predict service");
+        }
+
+        const json = await res.json();
+
+        // Update the dashboard AI risk card
+        const scoreEl = document.getElementById('dashRiskScore');
+        const zoneEl = document.getElementById('dashRiskZone');
+        const msgEl = document.getElementById('dashRiskMsg');
+
+        // Set text and basic styling
+        zoneEl.textContent = json.zone + " Risk";
+        msgEl.innerHTML = `<strong>AI Insight:</strong> ${json.message}`;
+
+        // Apply styling based on zone
+        zoneEl.className = 'tag ' + (json.zone === 'High' ? 't-r' : json.zone === 'Medium' ? 't-w' : 't-s');
+
+        // Animate the score counting up
+        let startTimestamp = null;
+        const duration = 1200; // ms
+        const target = json.risk_percentage;
+
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          // easeOutQuart
+          const ease = 1 - Math.pow(1 - progress, 4);
+          scoreEl.textContent = Math.floor(ease * target) + '%';
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+
+        // Save History
+        saveHistoryLocally(data, json);
+
+        // Build Premium Modal Result
+        const overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.4s ease;';
+
+        const zoneColor = json.zone === 'High' ? 'var(--peach)' : json.zone === 'Medium' ? '#fde047' : 'var(--sage)';
+        const glowColor = json.zone === 'High' ? 'rgba(242, 196, 160, 0.6)' : json.zone === 'Medium' ? 'rgba(253, 224, 71, 0.4)' : 'rgba(168, 197, 160, 0.5)';
+
+        const modal = document.createElement('div');
+        modal.style.cssText = `background:var(--surface);width:90%;max-width:380px;border-radius:24px;padding:32px;box-shadow:0 24px 60px rgba(0,0,0,0.15), 0 0 50px ${glowColor};transform:scale(0.85) translateY(30px);transition:all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);text-align:center;position:relative;overflow:hidden;`;
+
+        modal.innerHTML = `
+          <div style="position:absolute;top:0;left:0;width:100%;height:6px;background:${zoneColor};"></div>
+          <div style="font-size:54px;margin-bottom:12px;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.1));">${json.zone === 'High' ? '🚨' : json.zone === 'Medium' ? '⚠️' : '🎉'}</div>
+          <h2 style="font-family:var(--fd);font-size:24px;font-weight:600;color:var(--text1);margin-bottom:8px;">Risk Assessment</h2>
+          <div style="font-size:13px;color:var(--text3);margin-bottom:28px;">Powered by Revora AI</div>
+          
+          <div style="display:flex;justify-content:center;gap:24px;margin-bottom:28px;background:var(--surface2);padding:14px;border-radius:20px;">
+            <div style="text-align:center;">
+              <div style="font-size:38px;font-weight:700;color:var(--text1);line-height:1;">${json.risk_percentage}%</div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text2);margin-top:6px;">Calculated</div>
+            </div>
+            <div style="width:1px;background:var(--border);"></div>
+            <div style="text-align:center;display:flex;flex-direction:column;justify-content:center;">
+              <span class="tag" style="background:${zoneColor};color:#000;font-size:14px;font-weight:700;padding:8px 14px;border-radius:12px;box-shadow:0 4px 12px ${glowColor};">${json.zone} Zone</span>
+            </div>
+          </div>
+          
+          <div style="background:var(--surface2);padding:16px;border-radius:16px;font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:28px;text-align:left;border-left:4px solid ${zoneColor};">
+            <strong>Insight:</strong> ${json.message}
+          </div>
+          
+          <button id="modalOkBtn" style="width:100%;background:linear-gradient(135deg, var(--sui-blue, #5B9FB8), var(--sui-lav, #8B72CC));color:#fff;font-family:var(--fb);font-size:16px;padding:16px;border-radius:16px;border:none;cursor:pointer;font-weight:600;box-shadow:0 8px 20px rgba(91, 159, 184, 0.4);transition:transform 0.2s;">View Dashboard →</button>
+        `;
+
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+
+        // Trigger animations
+        requestAnimationFrame(() => {
+          overlay.style.opacity = '1';
+          modal.style.transform = 'scale(1) translateY(0)';
+        });
+
+        document.getElementById('modalOkBtn').addEventListener('click', () => {
+          overlay.style.opacity = '0';
+          modal.style.transform = 'scale(0.85) translateY(30px)';
+          setTimeout(() => {
+            document.body.removeChild(overlay);
+            go('dashboard');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast("Check-in saved to ML History!");
+          }, 400);
+        });
+      } catch (e) {
+        console.error(e);
+        alert("Could not save check-in. Make sure the Flask backend is running on localhost:5000");
+      }
+    }
+
+    function saveHistoryLocally(data, json) {
+      let history = JSON.parse(localStorage.getItem('checkinHistory') || '[]');
+      const entry = {
+        date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        pain: data.pain_level,
+        sleep: data.sleep_hours,
+        energy: 10 - data.fatigue,
+        score: json.risk_percentage,
+        zone: json.zone,
+        msg: json.message
+      };
+      // add to beginning of array
+      history.unshift(entry);
+      localStorage.setItem('checkinHistory', JSON.stringify(history));
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyContainer');
+      if (!container) return; // Not on the history screen
+
+      const history = JSON.parse(localStorage.getItem('checkinHistory') || '[]');
+      if (history.length === 0) {
+        container.innerHTML = `<div style="color:var(--text3);font-size:14px;text-align:center;padding:40px 0;">No check-ins found. Submit a daily check-in to see your history!</div>`;
+        return;
+      }
+
+      container.innerHTML = history.map(h => {
+        const zoneColor = h.zone === 'High' ? 'var(--peach)' : h.zone === 'Medium' ? '#fde047' : 'var(--sage)';
+        return `
+          <div style="background:var(--surface2); border: 1px solid var(--border); border-radius:var(--r1); padding:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div style="font-weight:600;font-size:14.5px;">${h.date}</div>
+              <div class="tag" style="background:${zoneColor}; color:#000;">${h.zone} Risk · ${h.score}%</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px;">
+              <div style="font-size:12px;color:var(--text2)"><strong>Pain:</strong> ${h.pain}/10</div>
+              <div style="font-size:12px;color:var(--text2)"><strong>Sleep:</strong> ${h.sleep}h</div>
+              <div style="font-size:12px;color:var(--text2)"><strong>Energy:</strong> ${h.energy}/10</div>
+            </div>
+            <div style="font-size:12.5px;color:var(--text2);background:var(--surface);padding:10px;border-radius:6px;border-left:3px solid ${zoneColor};">
+              <strong>🤖 AI Insight:</strong> ${h.msg}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHistory();
+    });
+
+  
+    // ─── AI VISION CLINIC (Mediapipe Pose) ───
+    let poseAI = null;
+    let cameraAI = null;
+    let repCount = 0;
+    let stage = "down"; // up or down
+
+    function calculateAngle(a, b, c) {
+      const radians = Math.atan2(c.y - b.y, c.x - b.x) - Math.atan2(a.y - b.y, a.x - b.x);
+      let angle = Math.abs(radians * 180.0 / Math.PI);
+      if (angle > 180.0) angle = 360 - angle;
+      return angle;
+    }
+
+    function onPoseResults(results) {
+      const canvasElement = document.getElementById('output_canvas');
+      const canvasCtx = canvasElement.getContext('2d');
+      canvasCtx.save();
+      canvasCtx.clearRect(0, 0, canvasElement.width, canvasElement.height);
+      
+      // Draw video frame
+      canvasCtx.drawImage(results.image, 0, 0, canvasElement.width, canvasElement.height);
+
+      if (results.poseLandmarks) {
+        // Draw skeleton
+        drawConnectors(canvasCtx, results.poseLandmarks, POSE_CONNECTIONS, {color: '#ffffff', lineWidth: 4});
+        drawLandmarks(canvasCtx, results.poseLandmarks, {color: '#8B72CC', lineWidth: 2, radius: 4});
+        
+        // Track Left Elbow (Landmarks 11=Shoulder, 13=Elbow, 15=Wrist)
+        const shoulder = results.poseLandmarks[11];
+        const elbow = results.poseLandmarks[13];
+        const wrist = results.poseLandmarks[15];
+        
+        if (shoulder && elbow && wrist && shoulder.visibility > 0.5 && elbow.visibility > 0.5) {
+            const angle = calculateAngle(shoulder, elbow, wrist);
+            
+            // Update UI
+            document.getElementById('angleUI').textContent = Math.round(angle) + "°";
+            const barWidth = Math.min(100, Math.max(0, ((180 - angle) / 140) * 100));
+            document.getElementById('angleBar').style.width = barWidth + "%";
+            
+            // Rep Counting Logic (Flex/Extend)
+            if (angle > 150) {
+               stage = "down";
+               document.getElementById('aiFeedbackUI').innerHTML = "Good extension. Now curl your arm up.";
+               document.getElementById('aiFeedbackUI').style.borderColor = "var(--sage)";
+            }
+            if (angle < 45 && stage === "down") {
+               stage = "up";
+               repCount++;
+               document.getElementById('repCountUI').innerHTML = repCount + '<span style="font-size:18px; color:var(--text3);">/10</span>';
+               document.getElementById('aiFeedbackUI').innerHTML = "Great rep! Slowly release.";
+               document.getElementById('aiFeedbackUI').style.borderColor = "var(--lav-d)";
+               
+               if(repCount === 10) {
+                   showToast("⭐ +50 XP: Routine Completed!");
+               }
+            }
+        } else {
+            document.getElementById('aiFeedbackUI').innerHTML = "⚠️ Please ensure your arm (shoulder to wrist) is visible to the camera.";
+            document.getElementById('aiFeedbackUI').style.borderColor = "var(--peach)";
+        }
+      }
+      canvasCtx.restore();
+    }
+
+    function startVisionAI() {
+      document.getElementById('startCamOverlay').style.display = 'none';
+      const videoElement = document.getElementById('input_video');
+      const canvasElement = document.getElementById('output_canvas');
+      
+      canvasElement.width = 640;
+      canvasElement.height = 480;
+
+      poseAI = new Pose({locateFile: (file) => {
+        return \`https://cdn.jsdelivr.net/npm/@mediapipe/pose/\${file}\`;
+      }});
+
+      poseAI.setOptions({
+        modelComplexity: 1,
+        smoothLandmarks: true,
+        enableSegmentation: false,
+        minDetectionConfidence: 0.5,
+        minTrackingConfidence: 0.5
+      });
+
+      poseAI.onResults(onPoseResults);
+
+      cameraAI = new Camera(videoElement, {
+        onFrame: async () => {
+          await poseAI.send({image: videoElement});
+        },
+        width: 640,
+        height: 480
+      });
+
+      cameraAI.start().then(() =>{
+          document.getElementById('camStatus').textContent = "🟢 Tracker Active";
+      }).catch(err => {
+          alert('Could not start camera. Please ensure you have granted camera permissions.');
+          document.getElementById('startCamOverlay').style.display = 'flex';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => { go('therapy-ai'); });
+  </script>
+</body>
+
+</html>
