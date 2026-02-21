@@ -1,0 +1,26 @@
+Timeout (0:00:02)!
+Thread 0x00000c34 (most recent call first):
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\platform.py", line 347 in _wmi_query
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\platform.py", line 408 in _win32_ver
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\platform.py", line 467 in win32_ver
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\platform.py", line 1016 in uname
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\platform.py", line 1127 in machine
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\compat\_constants.py", line 19 in <module>
+  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 762 in exec_module
+  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\compat\__init__.py", line 18 in <module>
+  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 762 in exec_module
+  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
+  File "C:\Users\visha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pandas\__init__.py", line 34 in <module>
+  File "<frozen importlib._bootstrap>", line 491 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 762 in exec_module
+  File "<frozen importlib._bootstrap>", line 938 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1342 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1371 in _find_and_load
+  File "<string>", line 1 in <module>

@@ -131,6 +131,87 @@ def predict():
         traceback.print_exc()
         return jsonify({"error": str(e)}), 500
 
+# ── CHAT ENDPOINTS ──
+
+# lazy-import chatbot_engine to avoid startup hang
+import importlib
+
+def _get_ce():
+    return importlib.import_module('chatbot_engine')
+
+@app.route('/api/chat/diet', methods=['POST'])
+def chat_diet():
+    try:
+        data = request.get_json(force=True)
+        msg = data.get('message', '')
+        ce = _get_ce()
+        reply = ce.get_diet_response(msg)
+        return jsonify({'reply': reply})
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({'reply': f'Error: {e}'}), 500
+
+@app.route('/api/chat/therapy', methods=['POST'])
+def chat_therapy():
+    try:
+        data = request.get_json(force=True)
+        msg = data.get('message', '')
+        ce = _get_ce()
+        reply = ce.get_therapy_response(msg)
+        return jsonify({'reply': reply})
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({'reply': f'Error: {e}'}), 500
+
+@app.route('/predict-risk', methods=['POST'])
+def predict_risk():
+    """Simplified predict-risk endpoint for the daily check-in form."""
+    try:
+        data = request.get_json(force=True)
+        pain = data.get('pain_level', 5)
+        temp = data.get('temperature', 98.6)
+        swelling = data.get('swelling', 0)
+        fatigue = data.get('fatigue', 5)
+        sleep_h = data.get('sleep_hours', 7)
+        sbp = data.get('sbp', 120)
+        appetite = data.get('appetite', 5)
+
+        # Simple risk score formula (0-1 range)
+        raw = (
+            (pain / 10) * 0.30 +
+            (max(0, temp - 98.6) / 4) * 0.20 +
+            swelling * 0.15 +
+            (fatigue / 10) * 0.15 +
+            (max(0, 8 - sleep_h) / 8) * 0.10 +
+            (max(0, sbp - 130) / 60) * 0.05 +
+            (max(0, 5 - appetite) / 5) * 0.05
+        )
+        raw = min(max(raw, 0.0), 1.0)
+
+        if raw >= 0.60:
+            zone, label, msg = 'High', 'HIGH RISK', 'Please consult your doctor soon.'
+        elif raw >= 0.30:
+            zone, label, msg = 'Medium', 'MEDIUM RISK', 'Monitor your symptoms closely.'
+        else:
+            zone, label, msg = 'Low', 'LOW RISK', 'Stable. You are on track!'
+
+        risk_flags = []
+        if swelling: risk_flags.append('Swelling present')
+        if temp > 100.4: risk_flags.append('Fever')
+        if pain >= 7: risk_flags.append('High pain')
+
+        return jsonify({
+            'zone': zone,
+            'risk_label': label,
+            'risk_percentage': int(raw * 100),
+            'raw_probability': round(raw, 4),
+            'message': msg,
+            'risk_flags': risk_flags
+        })
+    except Exception as e:
+        traceback.print_exc()
+        return jsonify({'error': str(e)}), 500
+
 @app.route('/api/extract', methods=['POST'])
 def extract():
     """
